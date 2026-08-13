@@ -1,0 +1,227 @@
+/* ==========================================================
+   Charity — Product Grid Elementor widget
+
+   WooCommerce's own per-card markup and hooks (sale badge, thumbnail,
+   title, rating, price, add-to-cart button — see
+   inc/product-grid-render.php) laid out in a CSS grid. Column count is
+   driven by the --charity-pg-cols custom property(ies) the render function
+   sets inline from the widget's responsive "Columns" control — same fixed
+   1024px/767px breakpoints every other responsive widget in this theme
+   uses (see assets/css/cart.css), not Elementor's own dynamic breakpoint
+   system, for consistency across the theme's own CSS.
+   ========================================================== */
+
+.charity-product-grid__toolbar {
+	margin-block-end: 20px;
+	color: #6B7280;
+	font-size: 0.875em;
+}
+
+.charity-product-grid__empty {
+	padding: 20px;
+	border: 1px solid #E5E7EB;
+	border-radius: 8px;
+	background-color: #F9FAFB;
+	color: #6B7280;
+}
+
+/* ── Grid ───────────────────────────────────────────────── */
+
+.charity-product-grid__list {
+	display: grid !important;
+	grid-template-columns: repeat(var(--charity-pg-cols, 3), minmax(0, 1fr));
+	gap: 24px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.charity-product-grid__list.products {
+	/* Overrides WooCommerce core's own .products float/margin layout —
+	   this widget is CSS-grid, not the float grid WooCommerce ships by
+	   default. */
+	float: none;
+	clear: none;
+	width: auto;
+}
+
+/* ── Card ───────────────────────────────────────────────── */
+
+.charity-product-grid__card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	margin: 0 !important;
+	padding: 16px 16px 20px;
+	background-color: #fff;
+	border: 1px solid #E5E7EB;
+	border-radius: 8px;
+	overflow: hidden;
+	list-style: none;
+	text-align: start;
+}
+
+.charity-product-grid__card a.woocommerce-LoopProduct-link {
+	display: block;
+	color: inherit;
+	text-decoration: none;
+}
+
+.charity-product-grid__card img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1 / 1;
+	object-fit: cover;
+	border-radius: 6px;
+	margin-block-end: 12px;
+}
+
+.charity-product-grid__card span.onsale {
+	position: absolute;
+	top: 12px;
+	inset-inline-start: 12px;
+	z-index: 1;
+	padding: 4px 12px;
+	border-radius: 999px;
+	background-color: #111827;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.charity-product-grid__card .woocommerce-loop-product__title {
+	margin: 0 0 4px;
+	font-size: 1em;
+	font-weight: 600;
+	line-height: 1.4;
+	color: #111827;
+}
+
+.charity-product-grid__card .star-rating {
+	margin-block-end: 6px;
+	color: #F59E0B;
+	font-size: 0.875em;
+}
+
+.charity-product-grid__card .price {
+	display: block;
+	margin: 0 0 12px;
+	font-size: 1.0625em;
+	font-weight: 600;
+	color: #111827;
+}
+
+.charity-product-grid__card .price del {
+	opacity: 1;
+	margin-inline-end: 6px;
+	font-weight: 400;
+	color: #9CA3AF;
+}
+
+.charity-product-grid__card .price ins {
+	text-decoration: none;
+}
+
+.charity-product-grid__card .button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin-block-start: auto;
+	padding: 10px 18px;
+	border: 1px solid #111827;
+	border-radius: 6px;
+	background-color: #111827;
+	color: #fff;
+	font: inherit;
+	font-size: 0.875em;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.charity-product-grid__card .button:hover {
+	background-color: #374151;
+	border-color: #374151;
+	color: #fff;
+}
+
+.charity-product-grid__card .button.loading {
+	opacity: 0.6;
+}
+
+.charity-product-grid__card .added_to_cart {
+	display: inline-block;
+	margin-block-start: 8px;
+	font-size: 0.8125em;
+	color: #6B7280;
+	text-decoration: underline;
+}
+
+/* ── Pagination (Current Archive mode — WooCommerce's own markup) ──── */
+
+.charity-product-grid .woocommerce-pagination {
+	margin-block-start: 32px;
+}
+
+.charity-product-grid .woocommerce-pagination ul.page-numbers {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.charity-product-grid .woocommerce-pagination .page-numbers li {
+	list-style: none;
+}
+
+.charity-product-grid .woocommerce-pagination .page-numbers a,
+.charity-product-grid .woocommerce-pagination .page-numbers span {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 36px;
+	height: 36px;
+	padding-inline: 8px;
+	border: 1px solid #E5E7EB;
+	border-radius: 6px;
+	color: #374151;
+	text-decoration: none;
+}
+
+.charity-product-grid .woocommerce-pagination .page-numbers .current {
+	background-color: #111827;
+	border-color: #111827;
+	color: #fff;
+}
+
+/* ── Editor preview ─────────────────────────────────────── */
+
+.charity-product-grid__editor-badge {
+	margin-block-end: 16px;
+	padding: 10px 14px;
+	border: 1px dashed #D1D5DB;
+	border-radius: 6px;
+	background-color: #F9FAFB;
+	color: #6B7280;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+
+@media (max-width: 1024px) {
+	.charity-product-grid__list {
+		grid-template-columns: repeat(var(--charity-pg-cols-tablet, var(--charity-pg-cols, 2)), minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 767px) {
+	.charity-product-grid__list {
+		grid-template-columns: repeat(var(--charity-pg-cols-mobile, 1), minmax(0, 1fr));
+	}
+}

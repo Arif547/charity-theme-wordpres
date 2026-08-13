@@ -1,0 +1,26 @@
+.charity-dp__bar {
+	height: 10px;
+	border-radius: 999px;
+	background: #eceae4;
+	overflow: hidden;
+}
+.charity-dp__bar-fill {
+	height: 100%;
+	border-radius: 999px;
+	background: #2a6b56;
+	transition: width .4s ease;
+}
+.charity-dp__stats {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	margin-top: 8px;
+	font-size: .9375rem;
+	font-weight: 600;
+}
+.charity-dp__goal,
+.charity-dp__donors {
+	margin-top: 4px;
+	font-size: .8125rem;
+	opacity: .75;
+}

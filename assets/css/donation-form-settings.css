@@ -1,0 +1,75 @@
+/* ==========================================================
+   Donation Form Settings — trim/relabel/reorder the WooCommerce
+   billing fields used on donation checkout.
+   Same visual language as donations-admin.css (green accent, white cards)
+   ========================================================== */
+
+.charity-donation-form-settings__subtitle {
+	max-width: 680px;
+	color: #646970;
+	font-size: 13px;
+}
+
+.charity-donation-form-settings__table {
+	background: #fff;
+	border-radius: 10px;
+	overflow: hidden;
+	margin-top: 14px;
+}
+
+.charity-donation-form-settings__table th,
+.charity-donation-form-settings__table td {
+	vertical-align: middle;
+	padding: 10px 12px;
+}
+
+.charity-donation-form-settings__col-order {
+	width: 70px;
+}
+.charity-donation-form-settings__col-toggle {
+	width: 60px;
+	text-align: center;
+}
+.charity-donation-form-settings__col-toggle input[type="checkbox"] {
+	margin: 0;
+}
+
+.charity-donation-form-settings__table input[type="text"],
+.charity-donation-form-settings__table input[type="number"] {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 6px 9px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	font-size: 13px;
+	line-height: 1.4;
+	color: #1d2327;
+}
+.charity-donation-form-settings__table input[type="number"] {
+	width: 70px;
+}
+.charity-donation-form-settings__table input:focus {
+	border-color: var(--charity-accent-light, #0b6e54);
+	box-shadow: 0 0 0 1px var(--charity-accent-light, #0b6e54);
+	outline: none;
+}
+.charity-donation-form-settings__table input:disabled {
+	opacity: 0.5;
+}
+
+.charity-donation-form-settings__hint {
+	margin: 4px 0 0;
+	font-size: 11.5px;
+	color: #8c9196;
+}
+
+.charity-donation-form-settings p.submit {
+	margin-top: 18px;
+}
+.charity-donation-form-settings p.submit .button-primary {
+	background: var(--charity-accent-light, #0b6e54);
+	border-color: var(--charity-accent-dark, #064e3b);
+}
+.charity-donation-form-settings p.submit .button-primary:hover {
+	background: var(--charity-accent-dark, #064e3b);
+}

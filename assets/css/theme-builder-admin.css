@@ -1,0 +1,936 @@
+/* ==========================================================
+   Charity Theme Builder — admin screen
+   Card grid · filter tabs · 2-step create modal · condition
+   builder modal with live summary
+   ========================================================== */
+
+.charity-tb {
+	max-width: 1300px;
+}
+
+/* ── Hero ── */
+.charity-tb-hero {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	background: linear-gradient(120deg, var(--charity-accent, #064e3b), var(--charity-accent-light, #0b6e54));
+	border-radius: 14px;
+	padding: 26px 30px;
+	margin: 16px 0 20px;
+	color: #fff;
+}
+
+.charity-tb-hero h1 {
+	color: #fff;
+	font-size: 23px;
+	font-weight: 700;
+	margin: 0 0 6px;
+	padding: 0;
+}
+
+.charity-tb-hero p {
+	margin: 0;
+	max-width: 600px;
+	font-size: 13px;
+	opacity: 0.9;
+}
+
+.charity-tb-hero__badge.dashicons {
+	font-size: 54px;
+	width: 54px;
+	height: 54px;
+	opacity: 0.35;
+}
+
+/* ── Toolbar ── */
+.charity-tb-bar {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	background: #fff;
+	border: 1px solid #e2e5e9;
+	border-radius: 12px;
+	padding: 12px 14px;
+	margin-bottom: 20px;
+	position: sticky;
+	top: 42px;
+	z-index: 20;
+}
+
+/* Row 1 — primary action + search, always exactly these two items so it
+   never wraps unpredictably. */
+.charity-tb-bar__top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px;
+	flex-wrap: wrap;
+}
+
+.charity-tb-bar .button-primary {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	background: var(--charity-accent-light, #0b6e54);
+	border-color: var(--charity-accent-light, #0b6e54);
+	color: #fff;
+	box-shadow: none;
+	text-shadow: none;
+}
+
+.charity-tb-bar .button-primary:hover,
+.charity-tb-bar .button-primary:focus {
+	background: var(--charity-accent, #064e3b);
+	border-color: var(--charity-accent, #064e3b);
+	color: #fff;
+}
+
+/* Row 2 — a single horizontally-scrollable strip instead of wrapping to a
+   second, unevenly-filled row (14 tabs never fit one viewport width). */
+.charity-tb-tabs {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: 4px;
+	background: #f1f3f5;
+	border-radius: 14px;
+	padding: 4px;
+	overflow-x: auto;
+	scrollbar-width: thin;
+}
+
+.charity-tb-tabs::-webkit-scrollbar {
+	height: 6px;
+}
+
+.charity-tb-tabs::-webkit-scrollbar-thumb {
+	background: color-mix(in srgb, var(--charity-accent-light, #0b6e54) 25%, transparent);
+	border-radius: 999px;
+}
+
+.charity-tb-tab {
+	flex: 0 0 auto;
+	border: none;
+	background: transparent;
+	border-radius: 999px;
+	padding: 6px 12px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #50575e;
+	cursor: pointer;
+	white-space: nowrap;
+	transition: background .15s ease, color .15s ease;
+}
+
+.charity-tb-tab:hover {
+	color: var(--charity-accent-light, #0b6e54);
+}
+
+.charity-tb-tab.is-active {
+	background: #fff;
+	color: var(--charity-accent-light, #0b6e54);
+	box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+}
+
+.charity-tb-tab__count {
+	display: inline-block;
+	background: #e5efe9;
+	color: var(--charity-accent-light, #0b6e54);
+	font-size: 10.5px;
+	border-radius: 999px;
+	padding: 1px 7px;
+	margin-left: 3px;
+}
+
+.charity-tb-search {
+	flex: 0 0 auto;
+	width: 240px;
+	border-radius: 8px;
+}
+
+/* ── Cards grid ── */
+.charity-tb-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	gap: 18px;
+}
+
+.charity-tb-card {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	background: #fff;
+	border: 1px solid #e2e5e9;
+	border-radius: 12px;
+	padding: 8px;
+	transition: box-shadow .15s ease, transform .15s ease;
+}
+
+.charity-tb-card:hover {
+	box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+	transform: translateY(-2px);
+}
+
+.charity-tb-card.is-disabled {
+	opacity: 0.75;
+}
+
+/* Trashed cards (Trash tab) */
+.charity-tb-card.is-trash .charity-tb-card__thumb {
+	filter: grayscale(1);
+	opacity: 0.6;
+}
+
+.charity-tb-status.is-trashed {
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1;
+	padding: 4px 9px;
+	border-radius: 999px;
+	text-transform: uppercase;
+	letter-spacing: 0.3px;
+	background: #fdeeee;
+	color: #8a2b2b;
+}
+
+.charity-tb-tab--trash.is-active {
+	color: #b32d2e;
+}
+
+.charity-tb-tab--trash .charity-tb-tab__count {
+	background: #fdeeee;
+	color: #8a2b2b;
+}
+
+/* Thumb / preview strip */
+.charity-tb-card__thumb {
+	position: relative;
+	height: 150px;
+	border-radius: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.charity-tb-card__thumb > .dashicons {
+	font-size: 40px;
+	width: 40px;
+	height: 40px;
+	color: #fff;
+}
+
+/* Every active Theme Builder type gets its own distinct gradient — keeps
+   the card grid scannable now that there are 12 types instead of the
+   original 2 (Header/Footer). Falls back to the brand green for any type
+   that's ever added without a color defined here yet, so a new type
+   never renders as a blank/broken thumb. */
+.charity-tb-card__thumb {
+	background: linear-gradient(120deg, var(--charity-accent, #064e3b), var(--charity-accent-light, #0b6e54));
+}
+
+.charity-tb-card__thumb--header {
+	background: linear-gradient(120deg, #0b6e54, #0f9b76);
+}
+
+.charity-tb-card__thumb--footer {
+	background: linear-gradient(120deg, #1d4ed8, #3b82f6);
+}
+
+.charity-tb-card__thumb--single_post {
+	background: linear-gradient(120deg, #be185d, #ec4899);
+}
+
+.charity-tb-card__thumb--product {
+	background: linear-gradient(120deg, #92400e, #d97706);
+}
+
+.charity-tb-card__thumb--cart {
+	background: linear-gradient(120deg, #c2410c, #fb923c);
+}
+
+.charity-tb-card__thumb--checkout {
+	background: linear-gradient(120deg, #0e7490, #22d3ee);
+}
+
+.charity-tb-card__thumb--order_received {
+	background: linear-gradient(120deg, #047857, #34d399);
+}
+
+.charity-tb-card__thumb--my_account {
+	background: linear-gradient(120deg, #4338ca, #818cf8);
+}
+
+.charity-tb-card__thumb--archive {
+	background: linear-gradient(120deg, #6d28d9, #8b5cf6);
+}
+
+.charity-tb-card__thumb--blog_archive {
+	background: linear-gradient(120deg, #9d174d, #fb7185);
+}
+
+.charity-tb-card__thumb--search {
+	background: linear-gradient(120deg, #0f766e, #2dd4bf);
+}
+
+.charity-tb-card__thumb--error {
+	background: linear-gradient(120deg, #b91c1c, #f87171);
+}
+
+.charity-tb-card__thumb--custom {
+	background: linear-gradient(120deg, #334155, #64748b);
+}
+
+/* Conflict warning */
+.charity-tb-warn {
+	position: absolute;
+	top: 8px;
+	right: 10px;
+	color: #ffd766;
+	cursor: help;
+}
+
+/* Card body */
+.charity-tb-card__body {
+	padding: 2px 4px 0;
+}
+
+.charity-tb-card__row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin-bottom: 8px;
+}
+
+.charity-tb-title {
+	font-size: 15px;
+	font-weight: 650;
+	color: #112b23;
+	cursor: text;
+	border-bottom: 1px dashed transparent;
+	max-width: 210px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.charity-tb-title:hover {
+	border-bottom-color: #b6cfc4;
+}
+
+.charity-tb-title-input {
+	font-size: 13.5px;
+	font-weight: 600;
+	width: 200px;
+}
+
+/* Status toggle switch */
+.charity-tb-switch {
+	position: relative;
+	display: inline-block;
+	flex-shrink: 0;
+}
+
+.charity-tb-switch input {
+	position: absolute;
+	opacity: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	cursor: pointer;
+	z-index: 2;
+}
+
+.charity-tb-switch__track {
+	display: block;
+	width: 36px;
+	height: 20px;
+	background: #c3c9cf;
+	border-radius: 999px;
+	position: relative;
+	transition: background .18s ease;
+}
+
+.charity-tb-switch__track::after {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 16px;
+	height: 16px;
+	background: #fff;
+	border-radius: 50%;
+	transition: transform .18s ease;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.charity-tb-switch input:checked + .charity-tb-switch__track {
+	background: var(--charity-accent-light, #0b9e6e);
+}
+
+.charity-tb-switch input:checked + .charity-tb-switch__track::after {
+	transform: translateX(16px);
+}
+
+.charity-tb-switch input:focus-visible + .charity-tb-switch__track {
+	outline: 2px solid var(--charity-accent-light, #0b6e54);
+	outline-offset: 2px;
+}
+
+/* Condition pills */
+.charity-tb-card__conds {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px;
+	min-height: 22px;
+}
+
+.charity-tb-pill {
+	background: #eef4f1;
+	color: #1d4437;
+	border-radius: 999px;
+	font-size: 11px;
+	padding: 3px 9px;
+	line-height: 1.2;
+}
+
+.charity-tb-pill--exclude {
+	background: #fdeeee;
+	color: #8a2b2b;
+}
+
+.charity-tb-pill--warn {
+	background: #fdf4e3;
+	color: #8a6116;
+}
+
+.charity-tb-card__meta {
+	font-size: 13px;
+	color: #5f6f68;
+	margin-bottom: 6px;
+}
+
+/* Divider between the info block and the always-visible actions row */
+.charity-tb-card__divider {
+	height: 0;
+	border-top: 1px solid rgba(17, 43, 35, 0.15);
+	margin: 0 4px;
+}
+
+/* Actions row — always visible (replaces the old hover-only overlay) */
+.charity-tb-card__actions {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 2px 4px 0;
+}
+
+.charity-tb-act2__divider {
+	width: 0;
+	align-self: stretch;
+	border-left: 1px solid rgba(17, 43, 35, 0.15);
+	margin: 3px 0;
+}
+
+.charity-tb-act2 {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 28px;
+	border: none;
+	background: transparent;
+	color: #112b23;
+	border-radius: 6px;
+	cursor: pointer;
+	text-decoration: none;
+	transition: background .12s ease, color .12s ease;
+}
+
+.charity-tb-act2 svg {
+	display: block;
+	width: 16px;
+	height: 16px;
+}
+
+.charity-tb-act2 .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+.charity-tb-act2:hover {
+	background: #eef4f1;
+	color: var(--charity-accent-light, #0b6e54);
+}
+
+.charity-tb-act2--danger:hover {
+	background: #fdeeee;
+	color: #b32d2e;
+}
+
+/* ── Empty states ── */
+.charity-tb-empty {
+	border: 2px dashed #dfe3e8;
+	border-radius: 14px;
+	background: #fff;
+	padding: 48px 24px;
+	text-align: center;
+	color: #6e7781;
+	margin-top: 8px;
+}
+
+.charity-tb-empty .dashicons {
+	font-size: 44px;
+	width: 44px;
+	height: 44px;
+	color: #b6cfc4;
+	margin-bottom: 8px;
+}
+
+.charity-tb-empty h2 {
+	margin: 0 0 6px;
+	font-size: 17px;
+}
+
+.charity-tb-empty p {
+	margin: 0 0 14px;
+	font-size: 13px;
+}
+
+/* ── Modals ── */
+.charity-tb-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+}
+
+/* The hidden attribute must always win over display:flex above */
+.charity-tb-modal[hidden],
+.charity-tb-step[hidden],
+.charity-tb-empty[hidden] {
+	display: none !important;
+}
+
+.charity-tb-modal__backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(9, 20, 16, 0.6);
+}
+
+.charity-tb-modal__box {
+	position: relative;
+	background: #fff;
+	border-radius: 14px;
+	width: 100%;
+	max-width: 560px;
+	max-height: calc(100vh - 80px);
+	overflow: auto;
+	padding: 26px 28px;
+	box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+	animation: charityTbPop .18s ease;
+}
+
+.charity-tb-modal__box--wide {
+	max-width: 680px;
+}
+
+.charity-tb-modal__box--xwide {
+	max-width: 860px;
+}
+
+@keyframes charityTbPop {
+	from {
+		transform: translateY(10px) scale(0.98);
+		opacity: 0;
+	}
+
+	to {
+		transform: none;
+		opacity: 1;
+	}
+}
+
+.charity-tb-modal__close {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	border: none;
+	background: #f1f3f5;
+	border-radius: 50%;
+	width: 30px;
+	height: 30px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	color: #50575e;
+}
+
+.charity-tb-modal__close:hover {
+	background: #fdeeee;
+	color: #b32d2e;
+}
+
+.charity-tb-modal__box h2 {
+	margin: 0 0 4px;
+	font-size: 18px;
+}
+
+.charity-tb-step__sub {
+	margin: 0 0 18px;
+	color: #6e7781;
+	font-size: 13px;
+}
+
+/* Step 1 — type cards */
+.charity-tb-typegrid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+	gap: 12px;
+}
+
+.charity-tb-typecard {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	border: 1.5px solid #e2e5e9;
+	background: #fff;
+	border-radius: 12px;
+	padding: 18px 12px 14px;
+	cursor: pointer;
+	text-align: center;
+	transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+
+.charity-tb-typecard:hover:not(:disabled) {
+	border-color: var(--charity-accent-light, #0b6e54);
+	box-shadow: 0 6px 18px color-mix(in srgb, var(--charity-accent-light, #0b6e54) 14%, transparent);
+	transform: translateY(-2px);
+}
+
+.charity-tb-typecard__icon {
+	width: 46px;
+	height: 46px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: color-mix(in srgb, var(--charity-accent-light, #0b6e54) 12%, transparent);
+	margin-bottom: 2px;
+	transition: transform .15s ease;
+}
+
+.charity-tb-typecard:hover:not(:disabled) .charity-tb-typecard__icon {
+	transform: scale(1.06);
+}
+
+.charity-tb-typecard .dashicons {
+	font-size: 22px;
+	width: 22px;
+	height: 22px;
+	color: var(--charity-accent-light, #0b6e54);
+}
+
+/* Icon + circle color echo each type's card-thumb gradient (darker stop) so
+   the picker and the grid read as the same system. */
+.charity-tb-typecard[data-type="header"] .dashicons { color: #0b6e54; }
+.charity-tb-typecard[data-type="footer"] .dashicons { color: #1d4ed8; }
+.charity-tb-typecard[data-type="single_post"] .dashicons { color: #be185d; }
+.charity-tb-typecard[data-type="product"] .dashicons { color: #92400e; }
+.charity-tb-typecard[data-type="cart"] .dashicons { color: #c2410c; }
+.charity-tb-typecard[data-type="checkout"] .dashicons { color: #0e7490; }
+.charity-tb-typecard[data-type="order_received"] .dashicons { color: #047857; }
+.charity-tb-typecard[data-type="my_account"] .dashicons { color: #4338ca; }
+.charity-tb-typecard[data-type="archive"] .dashicons { color: #6d28d9; }
+.charity-tb-typecard[data-type="blog_archive"] .dashicons { color: #9d174d; }
+.charity-tb-typecard[data-type="search"] .dashicons { color: #0f766e; }
+.charity-tb-typecard[data-type="error"] .dashicons { color: #b91c1c; }
+.charity-tb-typecard[data-type="custom"] .dashicons { color: #334155; }
+
+.charity-tb-typecard[data-type="header"] .charity-tb-typecard__icon { background: rgba(11, 110, 84, 0.12); }
+.charity-tb-typecard[data-type="footer"] .charity-tb-typecard__icon { background: rgba(29, 78, 216, 0.12); }
+.charity-tb-typecard[data-type="single_post"] .charity-tb-typecard__icon { background: rgba(190, 24, 93, 0.12); }
+.charity-tb-typecard[data-type="product"] .charity-tb-typecard__icon { background: rgba(146, 64, 14, 0.12); }
+.charity-tb-typecard[data-type="cart"] .charity-tb-typecard__icon { background: rgba(194, 65, 12, 0.12); }
+.charity-tb-typecard[data-type="checkout"] .charity-tb-typecard__icon { background: rgba(14, 116, 144, 0.12); }
+.charity-tb-typecard[data-type="order_received"] .charity-tb-typecard__icon { background: rgba(4, 120, 87, 0.12); }
+.charity-tb-typecard[data-type="my_account"] .charity-tb-typecard__icon { background: rgba(67, 56, 202, 0.12); }
+.charity-tb-typecard[data-type="archive"] .charity-tb-typecard__icon { background: rgba(109, 40, 217, 0.12); }
+.charity-tb-typecard[data-type="blog_archive"] .charity-tb-typecard__icon { background: rgba(157, 23, 77, 0.12); }
+.charity-tb-typecard[data-type="search"] .charity-tb-typecard__icon { background: rgba(15, 118, 110, 0.12); }
+.charity-tb-typecard[data-type="error"] .charity-tb-typecard__icon { background: rgba(185, 28, 28, 0.12); }
+.charity-tb-typecard[data-type="custom"] .charity-tb-typecard__icon { background: rgba(51, 65, 85, 0.12); }
+
+.charity-tb-typecard strong {
+	font-size: 13.5px;
+}
+
+.charity-tb-typecard small {
+	color: #6e7781;
+	font-size: 11.5px;
+	line-height: 1.35;
+}
+
+.charity-tb-typecard.is-soon {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+.charity-tb-soon {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	font-style: normal;
+	font-size: 9.5px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.3px;
+	background: #fdf4e3;
+	color: #8a6116;
+	border-radius: 999px;
+	padding: 2px 8px;
+}
+
+/* Step 2 */
+.charity-tb-step__back {
+	border: none;
+	background: transparent;
+	color: var(--charity-accent-light, #0b6e54);
+	cursor: pointer;
+	padding: 0;
+	margin-bottom: 10px;
+	font-size: 12.5px;
+}
+
+.charity-tb-new-name {
+	width: 100%;
+	margin: 10px 0 6px;
+	padding: 8px 12px;
+	font-size: 14px;
+	border-radius: 8px;
+}
+
+/* "+" in the Add New button */
+.charity-tb-plus {
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1;
+	margin-right: 2px;
+}
+
+/* Create-modal condition picker */
+.charity-tb-new-cond-label {
+	display: block;
+	font-weight: 600;
+	font-size: 12.5px;
+	margin: 12px 0 6px;
+}
+
+.charity-tb-new-cond-row {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+	margin-bottom: 6px;
+}
+
+.charity-tb-new-cond-row select {
+	border-radius: 6px;
+	max-width: 240px;
+}
+
+/* Create-modal status toggle */
+.charity-tb-new-status {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	background: #f7f9f8;
+	border: 1px solid #e6ebe8;
+	border-radius: 10px;
+	padding: 10px 12px;
+	margin: 0 0 16px;
+}
+
+.charity-tb-new-status-text {
+	font-size: 12.5px;
+	color: #3c434a;
+}
+
+.charity-tb-step__note {
+	color: #6e7781;
+	font-size: 12px;
+	margin: 0 0 16px;
+}
+
+/* Create-modal action row — "Design with Elementor" + "Save Only" */
+.charity-tb-new-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.charity-tb-new-actions .button {
+	flex: 1 1 auto;
+}
+
+/* ── Condition builder ── */
+.charity-tb-rules {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-bottom: 10px;
+}
+
+.charity-tb-rule {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+	background: #f7f9f8;
+	border: 1px solid #e6ebe8;
+	border-radius: 10px;
+	padding: 10px 12px;
+}
+
+.charity-tb-rule select {
+	max-width: 200px;
+	border-radius: 6px;
+}
+
+.charity-tb-rule__mode {
+	font-weight: 600;
+}
+
+.charity-tb-rule.is-exclude {
+	background: #fdf7f7;
+	border-color: #f3dcdc;
+}
+
+.charity-tb-rule__remove {
+	margin-left: auto;
+	border: none;
+	background: transparent;
+	color: #99a1a9;
+	cursor: pointer;
+	padding: 4px;
+	line-height: 1;
+}
+
+.charity-tb-rule__remove:hover {
+	color: #b32d2e;
+}
+
+.charity-tb-rules__empty {
+	color: #8a6116;
+	background: #fdf4e3;
+	border-radius: 8px;
+	font-size: 12.5px;
+	margin: 0;
+	padding: 10px 12px;
+}
+
+/* Live summary */
+.charity-tb-summary {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	background: #eef6f2;
+	border: 1px solid #cfe5db;
+	border-radius: 10px;
+	padding: 10px 12px;
+	margin: 14px 0;
+	font-size: 12.5px;
+	color: #1d4437;
+}
+
+.charity-tb-summary .dashicons {
+	color: var(--charity-accent-light, #0b6e54);
+	flex-shrink: 0;
+}
+
+/* Priority */
+.charity-tb-priority {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+	margin-bottom: 16px;
+}
+
+.charity-tb-priority label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 600;
+	font-size: 12.5px;
+}
+
+.charity-tb-priority__input {
+	width: 70px;
+	border-radius: 6px;
+}
+
+.charity-tb-priority small {
+	color: #6e7781;
+	font-size: 11.5px;
+}
+
+/* Preview post picker */
+.charity-tb-preview-post {
+	margin-bottom: 16px;
+}
+
+.charity-tb-preview-post label {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 6px;
+	font-weight: 600;
+	font-size: 12.5px;
+}
+
+.charity-tb-preview-post__input {
+	width: 100%;
+	max-width: 360px;
+	border-radius: 6px;
+}
+
+.charity-tb-preview-post small {
+	display: block;
+	margin-top: 6px;
+	color: #6e7781;
+	font-size: 11.5px;
+}
+
+.charity-tb-modal__foot {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	border-top: 1px solid #eef0f3;
+	padding-top: 14px;
+}
+
+.charity-tb-save-msg {
+	font-size: 12.5px;
+	color: var(--charity-accent-light, #0b6e54);
+	font-weight: 600;
+}
+
+/* ── Tablet ── */
+@media (max-width: 782px) {
+	.charity-tb-bar {
+		top: 0;
+	}
+
+	.charity-tb-search {
+		margin-left: 0;
+		flex: 1 1 100%;
+	}
+}

@@ -1,0 +1,187 @@
+/* ==========================================================
+   Charity Team Members
+   Grid of member cards — photo + info card that either overlaps
+   a corner of the image (default, matches reference design) or
+   sits fully below it. Social links show on hover or always.
+   ========================================================== */
+
+.charity-team {
+    display: grid;
+    grid-template-columns: repeat(var(--team-cols, 4), 1fr);
+    gap: var(--team-gap, 24px);
+}
+
+.charity-team__item {
+    position: relative;
+    min-width: 0; /* grid items default to min-width:auto — this lets the
+                     card actually shrink to its column instead of forcing
+                     the column (and the whole grid) wider than intended */
+}
+
+/* ── Image ── */
+.charity-team__media {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    height: 320px; /* fallback — the widget's Height control (Style → Image)
+                       always overrides this with its own value */
+    background: #eef1f0;
+    box-sizing: border-box;
+    max-width: 100%; /* a custom Width/Height from the Style tab can never
+                         push the image past its own grid column/container —
+                         it always stays clamped to the available space */
+}
+
+/* Selector is 2 classes deep (not just ".charity-team__image") on purpose:
+   Elementor's own core stylesheet ships ".elementor img { height: auto; ... }"
+   — a class+tag selector that is MORE specific than a single-class rule, so
+   it silently wins over ".charity-team__image { height:100% }" regardless of
+   CSS load order. This selector out-specifies it so our sizing always wins. */
+.charity-team__media .charity-team__image {
+    /* Absolutely positioned + inset:0 instead of width/height:100% — this
+       always fills .charity-team__media exactly (its nearest positioned
+       ancestor) no matter HOW that box's height was determined (aspect-ratio,
+       an explicit Height control, anything). Percentage heights on a normal
+       -flow child can fail to track an aspect-ratio-derived parent height in
+       some browsers; absolute+inset sidesteps that entirely. */
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    display: block;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    object-fit: cover;
+    object-position: center center;
+    transition: transform .4s ease;
+}
+
+/* ── Info card ── */
+.charity-team__info {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 16px 20px;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, .12);
+}
+
+/* Overlap positions: info card is truly absolutely positioned over the
+   image's bottom edge (needs .charity-team__item to be position:relative,
+   already set above) — NOT a margin hack, so the overlap always shows up
+   correctly regardless of the inset values. */
+.charity-team--pos-overlay-bottom-left .charity-team__info,
+.charity-team--pos-overlay-bottom-center .charity-team__info,
+.charity-team--pos-overlay-bottom-right .charity-team__info {
+    position: absolute;
+    z-index: 2;
+    bottom: var(--team-card-y, 16px);
+    width: fit-content;
+    max-width: calc(100% - 2 * var(--team-card-x, 16px));
+}
+
+.charity-team--pos-overlay-bottom-left .charity-team__info {
+    right: var(--team-card-x, 16px);
+}
+
+.charity-team--pos-overlay-bottom-center .charity-team__info {
+    right: 50%;
+    transform: translateX(50%);
+}
+
+.charity-team--pos-overlay-bottom-right .charity-team__info {
+    left: var(--team-card-x, 16px);
+}
+
+/* Below-image position: normal stacked flow, no overlap */
+.charity-team--pos-below .charity-team__info {
+    margin-top: var(--team-card-gap, 16px);
+    border-radius: 14px;
+}
+
+/* ── Name / Role ── */
+.charity-team__name {
+    margin: 0 0 4px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.charity-team__role {
+    margin: 0;
+    font-size: 0.92rem;
+    color: #6e7781;
+}
+
+/* ── Social icons ── */
+.charity-team__social {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.charity-team__social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #1a1a1a;
+    text-decoration: none;
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .2s ease;
+}
+
+.charity-team__social-link:hover {
+    transform: translateY(-2px);
+}
+
+.charity-team__social-link svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+    stroke: currentColor;
+}
+
+.charity-team__social-link i {
+    font-size: 14px;
+    line-height: 1;
+}
+
+/* Hover overlay variant — icons fade in over the image on hover */
+.charity-team__social--overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(11, 110, 84, 0.75);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, visibility .3s ease;
+    z-index: 1;
+}
+
+.charity-team__item:hover .charity-team__social--overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Always-visible variant — sits inside the info card below the role */
+.charity-team__social--inline {
+    margin-top: 12px;
+}
+
+/* Widgets set to "Hidden" never render the overlay/inline markup at all
+   (handled in render()), these rules are just a safety net. */
+.charity-team--social-none .charity-team__social {
+    display: none;
+}
+
+/* NOTE: no hardcoded responsive @media block for columns here — the
+   "Columns" control is an Elementor add_responsive_control, so it already
+   emits --team-cols inside Elementor's OWN generated breakpoint rules
+   (tablet_default/mobile_default + any per-breakpoint override the user
+   sets in the panel). Duplicating fixed breakpoints here would silently
+   override the user's actual configured values. */

@@ -1,0 +1,84 @@
+/* ==========================================================
+   Charity — Rotating Text Badge (Elementor widget)
+   Circular text spinning around a center icon. Pure CSS
+   animation; most values overridable from widget controls.
+   ========================================================== */
+
+.charity-rotext-wrap {
+    display: flex;
+    justify-content: center;
+}
+
+.charity-rotext {
+    position: relative;
+    display: block;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: #f2f2f2;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+/* ── Spinning text ring ── */
+.charity-rotext__ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    animation: charity-rotext-spin 15s linear infinite;
+    transform-origin: 50% 50%;
+    will-change: transform;
+}
+.charity-rotext__ring text {
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    fill: #1a1a1a;
+    font-family: inherit;
+}
+@keyframes charity-rotext-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Pause on hover */
+.charity-rotext--pause:hover .charity-rotext__ring,
+.charity-rotext--pause:hover .charity-rotext__icon {
+    animation-play-state: paused;
+}
+
+/* ── Center icon ── */
+.charity-rotext__icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #1a1a1a;
+    border-radius: 100px;
+}
+/* currentColor support: default icon keeps fill="none"/stroke="currentColor"
+   on its <path>, uploaded SVGs inherit the picker color */
+.charity-rotext__icon svg {
+    fill: currentColor;
+    stroke: currentColor;
+}
+.charity-rotext__icon i {
+    line-height: 1;
+}
+
+/* Optional: icon spins with the ring */
+.charity-rotext--spin-icon .charity-rotext__icon {
+    animation: charity-rotext-spin 15s linear infinite;
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+    .charity-rotext__ring,
+    .charity-rotext--spin-icon .charity-rotext__icon {
+        animation: none;
+    }
+}

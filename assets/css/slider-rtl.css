@@ -1,0 +1,310 @@
+/* ==========================================================
+   Charity — Location Slider (Elementor widget)
+   Colors/sizes here are defaults; most are overridable from
+   the widget's Style controls.
+   ========================================================== */
+
+.charity-slider {
+    position: relative;
+}
+
+.charity-slider__swiper {
+    overflow: hidden;
+}
+
+/* ── Card ── */
+.charity-loc-card {
+    position: relative;
+    display: block;
+    height: 320px;
+    border-radius: 18px;
+    overflow: hidden;
+    text-decoration: none;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, .08);
+    transition: box-shadow .3s ease, transform .3s ease;
+}
+/* Hover motion — each effect gated by its own wrapper class so the
+   widget's Hover Effects toggles can switch them off individually */
+.charity-slider--shadow .charity-loc-card:hover {
+    box-shadow: 0 10px 28px rgba(15, 23, 42, .16);
+}
+.charity-slider--lift .charity-loc-card:hover {
+    transform: translateY(-3px);
+}
+
+.charity-loc-card__media {
+    position: absolute;
+    inset: 0;
+}
+.charity-loc-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .6s cubic-bezier(.4, 0, .2, 1);
+}
+.charity-slider--zoom .charity-loc-card:hover .charity-loc-card__media img {
+    transform: scale(1.07);
+}
+
+.charity-loc-card__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    background: linear-gradient(-135deg, #e2e8f0, #f1f5f9);
+}
+
+.charity-loc-card__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, .08);
+    pointer-events: none;
+}
+
+/* ── Info pill ── */
+.charity-loc-card__info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 10px 16px 10px 14px;
+}
+
+/* Overlay mode (default): pill floats over the image */
+.charity-loc-card--overlay .charity-loc-card__info {
+    position: absolute;
+    right: 12px;
+    left: 12px;
+    bottom: 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .12);
+}
+
+/* ── Arrow button position inside the info box ── */
+/* right (default): text left, button right — nothing extra needed */
+
+/* left: mirrored — button on the left edge, text on the right */
+.charity-loc-card__info--arrow-left {
+    flex-direction: row-reverse;
+}
+
+/* top / bottom: stacked layout */
+.charity-loc-card__info--arrow-top,
+.charity-loc-card__info--arrow-bottom {
+    flex-direction: column;
+    align-items: stretch;
+}
+.charity-loc-card__info--arrow-top .charity-loc-card__text,
+.charity-loc-card__info--arrow-bottom .charity-loc-card__text {
+    width: 100%;
+}
+.charity-loc-card__info--arrow-top .charity-loc-card__arrow,
+.charity-loc-card__info--arrow-bottom .charity-loc-card__arrow {
+    align-self: flex-start;
+}
+/* "top" keeps the same DOM, just renders the button first */
+.charity-loc-card__info--arrow-top .charity-loc-card__arrow {
+    order: -1;
+}
+
+/* Below mode: image on top, info as a solid section under it */
+.charity-loc-card--below {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+}
+.charity-loc-card--below .charity-loc-card__media {
+    position: relative;
+    height: 320px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+.charity-loc-card__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.charity-loc-card__name {
+    font-size: 17px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.charity-loc-card__count {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.4;
+}
+
+/* ── Arrow button ── */
+.charity-loc-card__arrow {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #1e5c3a;
+    color: #fff;
+    transition: background .25s ease, transform .25s ease;
+}
+
+/* currentColor support: uploaded SVGs using fill="currentColor" /
+   stroke="currentColor" inherit the color set by the Elementor picker.
+   (Default inline arrows keep fill="none" on their <path>, which wins
+   over these inherited values.) */
+.charity-loc-card__arrow svg,
+.charity-loc-card__arrow-circle svg,
+.charity-slider__nav svg {
+    fill: currentColor;
+    stroke: currentColor;
+}
+.charity-loc-card__arrow i,
+.charity-slider__nav i {
+    line-height: 1;
+}
+.charity-slider--arrowmove .charity-loc-card:hover .charity-loc-card__arrow {
+    transform: translate(-2px, -2px);
+}
+
+/* ── Pill variant (arrow button with text, e.g. "ABOUT US ↗") ── */
+.charity-loc-card__arrow--pill {
+    width: auto;
+    height: auto;
+    border-radius: 100px;
+    gap: 10px;
+    padding: 6px 16px 6px 8px;
+}
+.charity-slider--arrowmove .charity-loc-card:hover .charity-loc-card__arrow--pill {
+    transform: none;
+}
+.charity-loc-card__arrow-text {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    line-height: 1;
+    color: inherit;
+}
+.charity-loc-card__arrow-circle {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, .7);
+    background: transparent;
+    color: inherit;
+    transition: transform .25s ease;
+}
+.charity-slider--arrowmove .charity-loc-card:hover .charity-loc-card__arrow-circle {
+    transform: translate(-2px, -2px);
+}
+
+/* Info box color transitions follow the hover color controls */
+.charity-loc-card__info,
+.charity-loc-card__name,
+.charity-loc-card__count,
+.charity-loc-card__overlay {
+    transition: background .3s ease, color .3s ease;
+}
+
+/* ── Navigation arrows ── */
+.charity-slider__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: #fff;
+    color: #1e5c3a;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .18);
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+    padding: 0;
+}
+.charity-slider__nav:hover {
+    transform: translateY(-50%) scale(1.08);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, .24);
+}
+.charity-slider__prev { right: -8px; }
+.charity-slider__next { left: -8px; }
+.charity-slider__nav.swiper-button-disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+/* ── Pagination dots ── */
+.charity-slider__dots {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+}
+/* Below the slider (default). !important is required here: once Swiper
+   JS initializes on the real front end, it adds its own
+   "swiper-pagination-bullets swiper-pagination-horizontal" classes to
+   this same element, and Swiper's bundled CSS positions THAT compound
+   selector absolutely (bottom: 8px) — a 2-class selector that outranks
+   our 1-class one on specificity alone, regardless of stylesheet order.
+   That mismatch is exactly why this looks right in the Elementor editor
+   (Swiper hasn't run yet there) but the dots ride up onto the slider on
+   the live site once Swiper's own classes/positioning kick in. */
+.charity-slider__dots--outside {
+    position: static !important;
+    top: auto !important;
+    bottom: auto !important;
+    right: auto !important;
+    left: auto !important;
+    margin-top: 18px;
+}
+/* Overlaid on the slider — same specificity issue as --outside above:
+   Swiper's own compound-class rule would otherwise win and reset this
+   back to its own default bottom offset once it initializes. */
+.charity-slider__dots--inside {
+    position: absolute !important;
+    right: 0 !important;
+    left: 0 !important;
+    bottom: 14px !important;
+    z-index: 5;
+    margin: 0;
+    pointer-events: none;
+}
+.charity-slider__dots--inside .swiper-pagination-bullet {
+    pointer-events: auto;
+}
+
+/* Toggled by capBullets() in slider.js — see its comment for why
+   this replaces Swiper's own dynamicBullets for widgets that pass dotsMax. */
+.charity-dot-hidden {
+    display: none !important;
+}
+.charity-slider__dots .swiper-pagination-bullet {
+    width: 8px;
+    height: 8px;
+    background: #cbd5e1;
+    opacity: 1;
+    transition: all .25s ease;
+}
+.charity-slider__dots .swiper-pagination-bullet-active {
+    background: #1e5c3a;
+    width: 22px;
+    border-radius: 100px;
+}

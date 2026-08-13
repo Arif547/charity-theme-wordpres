@@ -1,0 +1,283 @@
+/* ==========================================================
+   Charity — Shared Admin UI
+   Header banner / stats bar / filter bar / empty state tokens,
+   reused across the theme's admin screens (currently: Widget Manager).
+   Branding: Charity Green #064E3B | Accent Teal #06b6d4 | White cards
+   ========================================================== */
+/* -- Variables -- */
+:root {
+    --charity-accent: #064e3b;
+    --charity-accent-dark: #04382a;
+    --charity-accent-light: #0b6e54;
+    --charity-accent-bg: #e8f1ee;
+    --charity-accent-border: #e0ede5;
+    --charity-teal: #06b6d4;
+    --charity-teal-light: #67e8f9;
+    --charity-success: #16a34a;
+    --charity-warning: #d97706;
+    --charity-danger: #dc2626;
+    --charity-slate-50: #f8fafc;
+    --charity-slate-100: #f1f5f9;
+    --charity-slate-200: #e2e8f0;
+    --charity-slate-300: #cbd5e1;
+    --charity-slate-400: #94a3b8;
+    --charity-slate-500: #64748b;
+    --charity-slate-600: #475569;
+    --charity-slate-700: #334155;
+    --charity-slate-800: #1e293b;
+    --charity-slate-900: #0f172a;
+    --charity-white: #ffffff;
+    --charity-radius: 12px;
+    --charity-radius-sm: 8px;
+    --charity-radius-pill: 100px;
+    --charity-shadow-sm: 0 1px 3px rgba(0, 0, 0, .06);
+    --charity-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+    --charity-shadow-md: 0 4px 16px rgba(0, 0, 0, .10);
+    --charity-shadow-lg: 0 10px 30px rgba(0, 0, 0, .12);
+    --charity-transition: all .22s cubic-bezier(.4, 0, .2, 1);
+}
+
+/* -- Base -- */
+.charity-admin-wrap {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    max-width: 1280px;
+    padding: 0 4px;
+}
+
+/* ========================================
+   ADMIN HEADER BANNER
+   ======================================== */
+.charity-admin-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(130deg, var(--charity-accent-dark) 0%, var(--charity-accent) 60%, var(--charity-accent-light) 100%);
+    border-radius: var(--charity-radius);
+    padding: 26px 32px;
+    margin: 20px 0 20px;
+    box-shadow: var(--charity-shadow-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+.charity-admin-header::before {
+    content: "";
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 260px;
+    height: 260px;
+    background: radial-gradient(circle, rgba(6, 182, 212, .2) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.charity-admin-header__left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    position: relative;
+    z-index: 1;
+}
+
+.charity-admin-header h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -.4px;
+}
+
+.charity-admin-header p {
+    margin: 5px 0 0;
+    color: rgba(255, 255, 255, .7);
+    font-size: 13px;
+}
+
+.charity-admin-icon {
+    color: #fff !important;
+    background: rgba(255, 255, 255, .12);
+    padding: 10px;
+    border-radius: 10px;
+    width: 32px;
+    height: 32px;
+}
+
+/* ========================================
+   STATS BAR
+   ======================================== */
+.charity-stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+@media (max-width: 960px) {
+    .charity-stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .charity-stats-bar {
+        grid-template-columns: 1fr;
+    }
+}
+
+.charity-stat {
+    background: #fff;
+    border: 1px solid var(--charity-slate-200);
+    border-radius: var(--charity-radius);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: var(--charity-transition);
+    box-shadow: var(--charity-shadow-sm);
+    position: relative;
+    overflow: hidden;
+}
+
+.charity-stat__icon--completed {
+    background: #fee2e2;
+    color: var(--charity-danger);
+}
+
+.charity-stat::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, var(--charity-accent), var(--charity-teal));
+    border-radius: 4px 0 0 4px;
+}
+
+.charity-stat:hover {
+    box-shadow: var(--charity-shadow-md);
+    transform: translateY(-2px);
+}
+
+.charity-stat__icon {
+    width: 48px;
+    height: 48px;
+    background: var(--charity-accent-bg);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--charity-accent);
+    font-size: 22px;
+}
+
+.charity-stat__body {
+    flex: 1;
+}
+
+.charity-stat__number {
+    display: block;
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--charity-slate-900);
+    letter-spacing: -.5px;
+    line-height: 1;
+}
+
+.charity-stat__label {
+    font-size: 12px;
+    color: var(--charity-slate-500);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    margin-top: 4px;
+    display: block;
+}
+
+
+/* ========================================
+   FILTER BAR
+   ======================================== */
+.charity-filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 1px solid var(--charity-slate-200);
+    border-radius: var(--charity-radius);
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    box-shadow: var(--charity-shadow-sm);
+    flex-wrap: wrap;
+}
+
+.charity-filter-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 200px;
+    background: var(--charity-slate-50);
+    border: 1.5px solid var(--charity-slate-200);
+    border-radius: 8px;
+    padding: 8px 12px;
+    transition: var(--charity-transition);
+}
+
+.charity-filter-search:focus-within {
+    border-color: var(--charity-accent);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(6, 78, 59, .1);
+}
+
+.charity-filter-search input[type="text"] {
+    border: none !important;
+    background: transparent !important;
+    outline: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    font-size: 13px;
+    color: var(--charity-slate-800);
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* ========================================
+   EMPTY STATE
+   ======================================== */
+.charity-empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    background: #fff;
+    border-radius: var(--charity-radius);
+    border: 2px dashed var(--charity-slate-200);
+    box-shadow: var(--charity-shadow-sm);
+}
+
+.charity-empty-state h2 {
+    color: var(--charity-slate-700);
+    font-weight: 700;
+    margin: 12px 0 8px;
+}
+
+.charity-empty-state p {
+    color: var(--charity-slate-500);
+    margin-bottom: 24px;
+}
+
+
+/* ========================================
+   NOTICES & MISC
+   ======================================== */
+
+/* iconify global fix */
+iconify-icon.charity-admin-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    line-height: 1;
+    flex-shrink: 0;
+}

@@ -1,0 +1,450 @@
+/* ==========================================================
+   Donors — admin overview aggregating every donor's full gift history
+   Same visual language as admin-dashboard.css / donations-admin.css /
+   campaigns-admin.css.
+   ========================================================== */
+
+.charity-donors {
+	max-width: 1280px;
+}
+
+/* ── Hero ── */
+.charity-donors-hero {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 20px;
+	margin: 16px 0 20px;
+	flex-wrap: wrap;
+}
+.charity-donors-hero h1 {
+	font-size: 23px;
+	font-weight: 700;
+	margin: 0 0 4px;
+	padding: 0;
+}
+.charity-donors-hero p {
+	margin: 0;
+	color: #646970;
+	font-size: 13px;
+}
+
+.charity-donors-hero__actions .button {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	height: 34px;
+	padding: 0 16px;
+	border-radius: 999px;
+	font-size: 13px;
+	font-weight: 600;
+	box-shadow: none;
+	background: #fff;
+	border-color: var(--charity-accent-light, #0b6e54);
+	color: var(--charity-accent-light, #0b6e54);
+}
+.charity-donors-hero__actions .button:hover {
+	background: #f0f7f4;
+	border-color: var(--charity-accent-dark, #064e3b);
+	color: var(--charity-accent-dark, #064e3b);
+}
+.charity-donors-hero__actions .dashicons {
+	font-size: 15px;
+	width: 15px;
+	height: 15px;
+	line-height: 1;
+	/* WP core's "branch-7" admin styles force a .button's dashicon to the
+	   site's admin theme color at higher specificity than a plain class
+	   selector can beat — see the same fix (and full explanation) in
+	   campaigns-admin.css. */
+	color: var(--charity-accent-light, #0b6e54) !important;
+}
+.charity-donors-hero__actions .button:hover .dashicons {
+	color: var(--charity-accent-dark, #064e3b) !important;
+}
+
+/* ── KPI row ── */
+.charity-donors-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 14px;
+	margin-bottom: 20px;
+}
+.charity-donors-stat {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	background: #fff;
+	border: 1px solid #e2e5e9;
+	border-radius: 12px;
+	padding: 16px 18px;
+}
+.charity-donors-stat--alert {
+	border-color: #f0b429;
+	background: #fffaf0;
+}
+.charity-donors-stat__label {
+	font-size: 12px;
+	font-weight: 600;
+	color: #646970;
+}
+.charity-donors-stat--alert .charity-donors-stat__label {
+	color: #b45309;
+}
+.charity-donors-stat__value {
+	font-size: 26px;
+	font-weight: 700;
+	color: #1d2327;
+	line-height: 1.15;
+}
+.charity-donors-stat--alert .charity-donors-stat__value {
+	color: #b45309;
+}
+.charity-donors-stat__sub {
+	font-size: 12px;
+	color: #767b7f;
+}
+
+/* ── Filters ── */
+.charity-donors-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 18px;
+}
+
+.charity-donors-search {
+	display: inline-flex;
+	align-items: center;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 999px;
+	padding: 2px 2px 2px 16px;
+	min-width: 260px;
+	transition: border-color .15s ease, box-shadow .15s ease;
+}
+.charity-donors-search:focus-within {
+	border-color: var(--charity-accent-light, #0b6e54);
+	box-shadow: 0 0 0 1px var(--charity-accent-light, #0b6e54);
+}
+.charity-donors-search input[type="search"] {
+	flex: 1;
+	border: none;
+	box-shadow: none;
+	background: transparent;
+	padding: 6px 4px;
+	font-size: 13px;
+	min-height: 0;
+}
+.charity-donors-search input[type="search"]:focus {
+	box-shadow: none;
+	outline: none;
+}
+.charity-donors-search__btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	flex-shrink: 0;
+	border: none;
+	border-radius: 50%;
+	background: var(--charity-accent-light, #0b6e54);
+	color: #fff;
+	cursor: pointer;
+}
+.charity-donors-search__btn:hover {
+	background: var(--charity-accent-dark, #064e3b);
+}
+.charity-donors-search__btn .dashicons {
+	font-size: 15px;
+	width: 15px;
+	height: 15px;
+	color: #fff;
+}
+
+.charity-donors-tabs {
+	display: inline-flex;
+	background: #f3f4f5;
+	border-radius: 8px;
+	padding: 3px;
+	gap: 2px;
+}
+.charity-donors-tabs__btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 5px 13px;
+	border-radius: 6px;
+	font-size: 12.5px;
+	font-weight: 600;
+	color: #646970;
+	text-decoration: none;
+}
+.charity-donors-tabs__btn.is-active {
+	background: #fff;
+	color: #1d2327;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
+}
+.charity-donors-tabs__count {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 16px;
+	padding: 1px 5px;
+	border-radius: 999px;
+	background: #e2e5e9;
+	color: #50575e;
+	font-size: 10.5px;
+	font-weight: 700;
+}
+.charity-donors-tabs__btn.is-active .charity-donors-tabs__count {
+	background: var(--charity-accent-light, #0b6e54);
+	color: #fff;
+}
+
+.charity-donors-select {
+	border-radius: 999px;
+	padding: 6px 30px 6px 14px;
+	font-size: 13px;
+	border-color: #dcdcde;
+}
+
+.charity-donors-clear {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	font-size: 12.5px;
+	font-weight: 600;
+	color: #767b7f;
+	text-decoration: none;
+}
+.charity-donors-clear:hover {
+	color: #c0392b;
+}
+.charity-donors-clear .dashicons {
+	font-size: 14px;
+	width: 14px;
+	height: 14px;
+	color: currentColor;
+}
+
+/* ── Empty state ── */
+.charity-donors-empty {
+	background: #fff;
+	border: 1px dashed #d5dbe0;
+	border-radius: 12px;
+	padding: 60px 20px;
+	text-align: center;
+	color: #646970;
+}
+.charity-donors-empty .dashicons {
+	font-size: 36px;
+	width: 36px;
+	height: 36px;
+	opacity: .5;
+	margin-bottom: 8px;
+	color: currentColor;
+}
+
+/* ── Table ── */
+.charity-donors-table {
+	border-radius: 10px;
+	overflow: hidden;
+}
+.charity-donors-table th {
+	font-weight: 600;
+}
+
+.charity-donors-col-donor {
+	width: 28%;
+}
+
+.charity-donors-donor-cell {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.charity-donors-avatar-wrap {
+	position: relative;
+	flex-shrink: 0;
+	width: 36px;
+	height: 36px;
+}
+
+.charity-donors-avatar {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	color: #fff;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: .01em;
+}
+
+/* Sits on top of the initials — a real avatar (Gravatar or whatever
+   get_avatar_url() resolves to) covers the initials when it loads; its
+   onerror (see the render function) removes it entirely on a 404, so the
+   initials underneath show through with no JS state to manage. */
+.charity-donors-avatar-img {
+	position: absolute;
+	inset: 0;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.charity-donors-donor-cell__text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+.charity-donors-donor-cell__text a {
+	color: #1d2327;
+	font-weight: 600;
+	text-decoration: none;
+}
+.charity-donors-donor-cell__text a:hover {
+	color: var(--charity-accent-light, #0b6e54);
+}
+
+.charity-donors-table__sub {
+	display: block;
+	font-size: 12px;
+	color: #767b7f;
+}
+
+.charity-donors-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+.charity-donors-badge--individual {
+	background: #eef2f0;
+	color: #3f4b47;
+}
+.charity-donors-badge--major {
+	background: #fdecd2;
+	color: #b45309;
+}
+.charity-donors-badge--corporate {
+	background: #eef2f7;
+	color: #395c8f;
+}
+
+.charity-donors-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	font-size: 12.5px;
+	font-weight: 600;
+}
+.charity-donors-status:before {
+	content: "";
+	display: inline-block;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+}
+.charity-donors-status--active {
+	color: #1e7e34;
+}
+.charity-donors-status--active:before {
+	background: #1e7e34;
+}
+.charity-donors-status--lapsing {
+	color: #b45309;
+}
+.charity-donors-status--lapsing:before {
+	background: #b45309;
+}
+
+.charity-donors-col-lifetime {
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.charity-donors-col-view {
+	width: 40px;
+	text-align: center;
+}
+.charity-donors-col-view a {
+	color: #8c9196;
+	text-decoration: none;
+}
+.charity-donors-col-view a:hover {
+	color: var(--charity-accent-light, #0b6e54);
+}
+.charity-donors-col-view .dashicons {
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	color: currentColor;
+}
+
+/* ── Footer / pagination ── */
+.charity-donors-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin-top: 14px;
+	flex-wrap: wrap;
+}
+.charity-donors-count {
+	color: #646970;
+	font-size: 13px;
+	margin: 0;
+}
+.charity-donors-pagination .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 30px;
+	height: 30px;
+	padding: 0 6px;
+	margin-left: 4px;
+	border-radius: 6px;
+	background: #fff;
+	border: 1px solid #e2e5e9;
+	color: #1d2327;
+	text-decoration: none;
+	font-size: 13px;
+}
+.charity-donors-pagination .page-numbers.current {
+	background: var(--charity-accent-light, #0b6e54);
+	border-color: var(--charity-accent-light, #0b6e54);
+	color: #fff;
+}
+.charity-donors-pagination .page-numbers:not(.current):hover {
+	border-color: var(--charity-accent-light, #0b6e54);
+}
+
+@media (max-width: 782px) {
+	.charity-donors-hero {
+		flex-direction: column;
+	}
+	.charity-donors-search {
+		min-width: 0;
+		flex: 1;
+	}
+}
+
+/* AJAX search/filter (assets/js/admin-ajax-filters.js) — dims the results
+   while a request is in flight. */
+[data-ajax-filter-results].is-ajax-loading {
+	opacity: 0.4;
+	transition: opacity .15s ease;
+	pointer-events: none;
+}

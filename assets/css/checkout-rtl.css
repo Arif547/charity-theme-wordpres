@@ -1,0 +1,938 @@
+/* ==========================================================
+   Charity — Checkout Elementor widget
+   One native WooCommerce checkout form (fields + payment, built via
+   WooCommerce's own hooks/functions — see inc/checkout-render.php)
+   laid out next to our own order summary. Colors/type below match
+   the approved design (Open Sans, #112B23 dark / #5F6F68 dark-lite /
+   #F3F7F7 field bg / #064E3B action) as DEFAULTS — every value here is
+   also exposed as an Elementor Style control, so nothing here is the
+   only way to change how this looks.
+   ========================================================== */
+
+.charity-checkout {
+	--charity-co-dark: #112B23;
+	--charity-co-lite: #5F6F68;
+	--charity-co-field: #F3F7F7;
+	--charity-co-accent: #064E3B;
+	font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+	display: flex;
+	align-items: flex-start;
+	gap: 30px;
+	flex-wrap: wrap;
+}
+
+/* .charity-checkout__main wraps the login prompt + the checkout <form>
+   (two sibling <form> elements — nesting them is invalid HTML, see
+   inc/checkout-render.php) so they stack in one column instead of the
+   login prompt becoming its own separate flex column. */
+.charity-checkout__main {
+	flex: 1 1 420px;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.charity-checkout__form {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+.charity-checkout__summary {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	flex: 0 0 405px;
+	width: 405px;
+	min-width: 0;
+}
+
+/* The fragment-refresh wrapper (see inc/checkout-render.php) sits between
+   .charity-checkout__summary and the actual cards — without this it isn't
+   a flex container, so the "Gap Between Cards" control would have no
+   effect on the cards inside it. gap:inherit takes the exact value set
+   on the outer column, so one control still governs both. */
+.charity-checkout__summary-region {
+	display: flex;
+	flex-direction: column;
+	gap: inherit;
+}
+
+.charity-checkout__login {
+	margin-bottom: 4px;
+}
+
+.charity-checkout__login form.login > p {
+	margin: 0;
+	padding: 14px 18px;
+	background: var(--charity-co-field);
+	border-radius: 8px;
+	font-size: 14px;
+	color: var(--charity-co-dark);
+}
+
+.charity-checkout__login [data-charity-checkout-login-toggle] {
+	color: var(--charity-co-accent);
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.charity-checkout__login [data-charity-checkout-login-toggle]:hover {
+	text-decoration: underline;
+}
+
+.charity-checkout__login-fields {
+	box-sizing: border-box;
+	display: flex;
+	flex-wrap: wrap;
+	align-content: flex-start;
+	gap: 16px;
+	padding: 18px;
+	background: #ffffff;
+	border: 1px solid #EBEBEB;
+	border-radius: 8px;
+	margin-top: 0;
+	max-height: 0;
+	opacity: 0;
+	overflow: hidden;
+	transition: max-height .35s ease, opacity .25s ease, margin-top .35s ease;
+}
+
+.charity-checkout__login-fields.is-open {
+	margin-top: 12px;
+	max-height: 500px;
+	opacity: 1;
+}
+
+.charity-checkout__login form.login p.form-row {
+	margin: 0;
+	width: 100%;
+}
+
+.charity-checkout__login form.login .form-row-first,
+.charity-checkout__login form.login .form-row-last {
+	width: calc(50% - 8px);
+	flex: 1 1 calc(50% - 8px);
+}
+
+.charity-checkout__login form.login label {
+	display: block;
+	margin-bottom: 4px;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--charity-co-dark);
+}
+
+.charity-checkout__login form.login .required {
+	color: #FF383C;
+	text-decoration: none;
+}
+
+.charity-checkout__login form.login input.input-text {
+	width: 100%;
+	box-sizing: border-box;
+	font: inherit;
+	font-size: 14px;
+	color: var(--charity-co-dark);
+	background: var(--charity-co-field);
+	border: none;
+	border-radius: 8px;
+	padding: 13px 12px;
+	outline: none;
+}
+
+.charity-checkout__login form.login .woocommerce-form-login__rememberme {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 13.5px;
+	color: var(--charity-co-lite);
+	font-weight: 400;
+	margin-bottom: 5px;
+}
+
+.charity-checkout__login form.login .woocommerce-form-login__submit {
+	font: inherit;
+	font-size: 14px;
+	font-weight: 600;
+	color: #ffffff;
+	background: var(--charity-co-accent);
+	border: none;
+	border-radius: 8px;
+	padding: 12px 22px;
+	cursor: pointer;
+	transition: opacity .2s ease;
+}
+
+.charity-checkout__login form.login .woocommerce-form-login__submit:hover {
+	opacity: .9;
+}
+
+.charity-checkout__login form.login .lost_password {
+	width: 100%;
+	margin: 0;
+	font-size: 13px;
+}
+
+.charity-checkout__login form.login .lost_password a {
+	color: var(--charity-co-lite);
+}
+
+.charity-checkout__login form.login .clear {
+	display: none;
+}
+
+/* ── Layout variants (Content → Layout control) — same markup, CSS-only
+   reorder/reflow, so every Style-tab setting keeps working in all three ── */
+.charity-checkout[data-layout="left"] .charity-checkout__summary {
+	order: -1;
+}
+
+.charity-checkout[data-layout="top"] {
+	flex-direction: column;
+}
+
+.charity-checkout[data-layout="top"] .charity-checkout__summary {
+	order: -1;
+	width: 100%;
+	flex: 1 1 100%;
+	flex-direction: row;
+	flex-wrap: wrap;
+}
+
+.charity-checkout[data-layout="top"] .charity-checkout__summary .charity-checkout-card {
+	flex: 1 1 260px;
+}
+
+.charity-checkout[data-layout="top"] .charity-checkout__main {
+	flex: 1 1 100%;
+	width: 100%;
+}
+
+/* ── Cards (background/border/radius/padding/shadow come from the
+   widget's own Style controls — nothing hardcoded here) ── */
+.charity-checkout-card {
+	box-sizing: border-box;
+}
+
+.charity-checkout-card__title {
+	margin: 0 0 12px;
+	font-weight: 600;
+	font-size: 24px;
+	line-height: 1.3;
+	color: var(--charity-co-dark);
+}
+
+.charity-checkout-card__title-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 12px;
+}
+
+.charity-checkout-card__title-row .charity-checkout-card__title {
+	margin: 0;
+}
+
+.charity-checkout-card__edit {
+	flex-shrink: 0;
+	display: inline-flex;
+	color: var(--charity-co-dark);
+	opacity: .75;
+	transition: opacity .15s ease;
+}
+
+.charity-checkout-card__edit:hover {
+	opacity: 1;
+}
+
+.charity-checkout-card__divider {
+	height: 1px;
+	background: var(--charity-co-dark);
+	opacity: .12;
+	margin: 0 0 12px;
+}
+
+.charity-checkout-card--item {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+
+.charity-checkout-card__img {
+	width: 72px;
+	height: 72px;
+	border-radius: 10px;
+	object-fit: cover;
+	flex-shrink: 0;
+}
+
+.charity-checkout-card__img--placeholder {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--charity-co-field);
+	color: var(--charity-co-lite);
+}
+
+.charity-checkout-card__body {
+	min-width: 0;
+	flex: 1 1 auto;
+}
+
+.charity-checkout-card__eyebrow {
+	display: block;
+	font-size: 14px;
+	color: var(--charity-co-lite);
+	margin-bottom: 4px;
+}
+
+.charity-checkout-card--item .charity-checkout-card__title {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.charity-checkout-card__item-price {
+	flex-shrink: 0;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--charity-co-dark);
+	white-space: nowrap;
+}
+
+/* ── Rows (pricing breakdown) ── */
+.charity-checkout-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 5px 0;
+}
+
+.charity-checkout-row__label {
+	font-size: 18px;
+	color: var(--charity-co-dark);
+}
+
+.charity-checkout-row__value {
+	font-size: 18px;
+	font-weight: 600;
+	color: var(--charity-co-dark);
+	text-align: left;
+}
+
+.charity-checkout-row--total {
+	margin-top: 4px;
+}
+
+.charity-checkout-row--total .charity-checkout-row__value {
+	font-weight: 700;
+	font-size: 1.55em;
+}
+
+.charity-checkout-row--discount .charity-checkout-row__value {
+	color: #FF383C;
+}
+
+/* ── Coupon ── */
+.charity-checkout__coupon {
+	margin: 4px 0 8px;
+}
+
+.charity-checkout__coupon-form {
+	display: flex;
+	gap: 8px;
+}
+
+.charity-checkout__coupon-input {
+	flex: 1 1 auto;
+	min-width: 0;
+	box-sizing: border-box;
+	font: inherit;
+	font-size: 14px;
+	background: var(--charity-co-field);
+	border: none;
+	border-radius: 8px;
+	padding: 11px 14px;
+	color: var(--charity-co-dark);
+}
+
+.charity-checkout__button {
+	font: inherit;
+	font-size: 14px;
+	font-weight: 600;
+	border-radius: 8px;
+	border: none;
+	cursor: pointer;
+	padding: 11px 18px;
+	white-space: nowrap;
+	transition: opacity .15s ease;
+}
+
+.charity-checkout__button--secondary {
+	background: var(--charity-co-dark);
+	color: #ffffff;
+}
+
+.charity-checkout__button:hover {
+	opacity: .9;
+}
+
+.charity-checkout__button[disabled] {
+	opacity: .6;
+	cursor: default;
+}
+
+.charity-checkout__coupon-feedback {
+	font-size: 13px;
+	margin-top: 6px;
+}
+
+.charity-checkout__coupon-feedback.is-error { color: #FF383C; }
+.charity-checkout__coupon-feedback.is-success { color: var(--charity-co-accent); }
+
+.charity-checkout__coupon-list {
+	list-style: none;
+	margin: 0 0 8px;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.charity-checkout__coupon-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	background: var(--charity-co-field);
+	border-radius: 8px;
+	padding: 8px 12px;
+	font-size: 13.5px;
+	font-weight: 600;
+	color: var(--charity-co-dark);
+}
+
+.charity-checkout__coupon-remove {
+	background: none;
+	border: none;
+	cursor: pointer;
+	font-size: 16px;
+	line-height: 1;
+	color: var(--charity-co-lite);
+	padding: 0;
+}
+
+/* ══════════════════════════════════════════════════════════
+   Native WooCommerce checkout fields/payment — built directly via
+   WC's own hooks/template functions (see inc/checkout-render.php),
+   styled here to match the design; nothing about validation, payment
+   processing, or order creation is touched.
+   ══════════════════════════════════════════════════════════ */
+
+.charity-checkout__fields {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px 16px;
+}
+
+.charity-checkout__form .form-row {
+	margin: 0;
+	width: 100%;
+}
+
+.charity-checkout__form .form-row.charity-col-half {
+	width: calc(50% - 8px);
+	flex: 1 1 calc(50% - 8px);
+}
+
+.charity-checkout__form .form-row-wide {
+	width: 100%;
+	flex: 1 1 100%;
+}
+
+.charity-checkout__form .form-row label {
+	display: block;
+	margin-bottom: 4px;
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--charity-co-dark);
+}
+
+.charity-checkout__form .form-row .required {
+	color: #FF383C;
+	text-decoration: none;
+}
+
+.charity-checkout__form .form-row .optional {
+	color: var(--charity-co-lite);
+	font-weight: 400;
+}
+
+.charity-checkout__form input.input-text,
+.charity-checkout__form textarea,
+.charity-checkout__form select {
+	width: 100%;
+	box-sizing: border-box;
+	font: inherit;
+	font-size: 14px;
+	color: var(--charity-co-dark);
+	background: var(--charity-co-field);
+	border: none;
+	border-radius: 8px;
+	padding: 15px 12px;
+	outline: none;
+}
+
+/* Real typed/pre-filled text (dark, above) vs. empty-field placeholder
+   hint (lighter, below) — kept visually distinct so a field that
+   WooCommerce has already pre-filled from a saved address doesn't read
+   as "empty" just because its text happens to be a muted gray. */
+.charity-checkout__form input.input-text::placeholder,
+.charity-checkout__form textarea::placeholder {
+	color: var(--charity-co-lite);
+	opacity: 1;
+}
+
+.charity-checkout__form textarea {
+	min-height: 80px;
+	resize: vertical;
+}
+
+/* A native, non-select2-enhanced <select> (e.g. a field a plugin adds
+   after select2 has already initialized) still shows the browser's own
+   arrow glyph on top of ours unless the native appearance is turned off
+   first — that mismatched double-arrow is what read as a "broken icon". */
+.charity-checkout__form select {
+	appearance: none;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	padding-left: 34px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23112B23' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: left 12px center;
+}
+
+/* select2 (WooCommerce's Country/State selects) replaces the <select>
+   with its own markup — style ITS sub-elements directly instead of the
+   generic rules above, or the arrow's own absolute positioning breaks
+   and floats in the wrong spot. */
+.charity-checkout__form .select2-container {
+	width: 100% !important;
+}
+
+.charity-checkout__form .select2-container--default .select2-selection--single {
+	height: 48px;
+	/* select2's own default rule sets `margin: 0 0 -4px;` — a leftover
+	   compensation for its native 28px height. At our taller 48px it
+	   pulls the row upward into whatever sits below it (looked like the
+	   dropdown overlapping the next field's label). Flex + align-items
+	   centers the rendered text reliably instead of relying on
+	   line-height, which is what actually fixed the vertical position. */
+	margin: 0;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	background: var(--charity-co-field);
+	border: none;
+	border-radius: 8px;
+}
+
+.charity-checkout__form .select2-container--default .select2-selection--single .select2-selection__rendered {
+	color: var(--charity-co-lite);
+	line-height: 48px;
+	padding-right: 12px;
+	padding-left: 34px;
+}
+
+.charity-checkout__form .select2-container--default .select2-selection--single .select2-selection__arrow {
+	height: 48px;
+	left: 10px;
+}
+
+.charity-checkout__form .select2-container--default .select2-selection--single .select2-selection__arrow b {
+	border-color: #112B23 transparent transparent transparent;
+}
+
+.charity-checkout__section {
+	margin-top: 16px;
+}
+
+.charity-checkout__section-title {
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--charity-co-dark);
+	margin: 0 0 12px;
+}
+
+/* Payment card — WooCommerce's own gateway list/terms/Place Order button */
+.charity-checkout__payment ul.wc_payment_methods {
+	list-style: none;
+	margin: 0 0 16px;
+	padding: 0;
+}
+
+.charity-checkout__payment ul.payment_methods li {
+	list-style: none;
+	padding: 10px 0;
+	border-bottom: 1px solid #f1f3f5;
+}
+
+.charity-checkout__payment .payment_box {
+	background: var(--charity-co-field);
+	border-radius: 10px;
+	padding: 12px 14px;
+	margin-top: 8px;
+	font-size: 13.5px;
+}
+
+.charity-checkout__form #place_order,
+.charity-checkout__place-order,
+.charity-checkout__button--primary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	font: inherit;
+	font-size: 18px;
+	font-weight: 600;
+	letter-spacing: .3px;
+	text-transform: uppercase;
+	text-decoration: none;
+	border: 1px solid transparent;
+	cursor: pointer;
+	padding: 4px 22px 4px 4px;
+	margin-top: 8px;
+	background: var(--charity-co-accent);
+	color: #ffffff;
+	border-radius: 999px;
+	transition: opacity .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.charity-checkout__place-order-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background: #ffffff;
+	color: #112B23;
+	flex-shrink: 0;
+	transition: background-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+.charity-checkout__place-order-icon-svg {
+	width: 14px;
+	height: 14px;
+}
+
+.charity-checkout__form #place_order:hover,
+.charity-checkout__place-order:hover,
+.charity-checkout__button--primary:hover {
+	opacity: .92;
+}
+
+.charity-checkout__form .woocommerce-terms-and-conditions-wrapper {
+	font-size: 13px;
+	color: var(--charity-co-lite);
+	margin-top: 12px;
+}
+
+.charity-checkout__form .woocommerce-error,
+.charity-checkout__form .woocommerce-message,
+.charity-checkout__form .woocommerce-info {
+	border-radius: 10px;
+	padding: 12px 16px;
+	list-style: none;
+	font-size: 13.5px;
+}
+
+/* Empty / preview / endpoint (thank-you, pay-for-order) states */
+.charity-checkout--empty,
+.charity-checkout--order-received,
+.charity-checkout--order-pay {
+	display: block;
+}
+
+/* ══════════════════════════════════════════════════════════
+   Pay-for-order page (e.g. paying the remaining balance on a partially
+   paid order) — charity_checkout_render_endpoint() hands this
+   state straight to WooCommerce's own WC_Shortcode_Checkout::output()
+   untouched (see the comment there — reimplementing it risks breaking
+   gateway callbacks), so none of the .charity-checkout__form/__payment
+   rules above ever reach it; this block re-applies the same look to
+   WooCommerce's native markup instead, purely visual, nothing about
+   validation/payment processing touched.
+   ══════════════════════════════════════════════════════════ */
+.charity-checkout--order-pay .charity-checkout-card {
+	max-width: 620px;
+	margin: 0 auto;
+	padding: 28px;
+}
+
+.charity-checkout--order-pay h3 {
+	font-size: 18px;
+	font-weight: 600;
+	color: var(--charity-co-dark);
+	margin: 0 0 14px;
+}
+
+.charity-checkout--order-pay table.shop_table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-bottom: 24px;
+	font-size: 14px;
+}
+
+.charity-checkout--order-pay table.shop_table th,
+.charity-checkout--order-pay table.shop_table td {
+	padding: 10px 4px;
+	border-bottom: 1px solid #f1f3f5;
+	text-align: right;
+	color: var(--charity-co-dark);
+}
+
+.charity-checkout--order-pay table.shop_table tfoot th,
+.charity-checkout--order-pay table.shop_table tfoot td {
+	font-weight: 600;
+}
+
+.charity-checkout--order-pay ul.wc_payment_methods,
+.charity-checkout--order-pay ul.payment_methods {
+	list-style: none;
+	margin: 0 0 16px;
+	padding: 0;
+}
+
+.charity-checkout--order-pay ul.payment_methods li {
+	list-style: none;
+	padding: 10px 0;
+	border-bottom: 1px solid #f1f3f5;
+	font-size: 14px;
+	color: var(--charity-co-dark);
+}
+
+.charity-checkout--order-pay .payment_box {
+	background: var(--charity-co-field);
+	border-radius: 10px;
+	padding: 14px;
+	margin-top: 8px;
+	font-size: 13.5px;
+}
+
+.charity-checkout--order-pay .form-row {
+	margin: 0 0 14px;
+}
+
+.charity-checkout--order-pay input.input-text,
+.charity-checkout--order-pay textarea,
+.charity-checkout--order-pay select {
+	width: 100%;
+	box-sizing: border-box;
+	font: inherit;
+	font-size: 14px;
+	color: var(--charity-co-dark);
+	background: var(--charity-co-field);
+	border: none;
+	border-radius: 8px;
+	padding: 15px 12px;
+	outline: none;
+}
+
+.charity-checkout--order-pay #place_order {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	font: inherit;
+	font-size: 16px;
+	font-weight: 600;
+	letter-spacing: .3px;
+	text-transform: uppercase;
+	text-decoration: none;
+	border: 1px solid transparent;
+	cursor: pointer;
+	padding: 14px 28px;
+	margin-top: 8px;
+	background: var(--charity-co-accent);
+	color: #ffffff;
+	border-radius: 999px;
+	transition: opacity .2s ease;
+	width: 100%;
+}
+
+.charity-checkout--order-pay #place_order:hover {
+	opacity: .92;
+}
+
+.charity-checkout--order-pay .woocommerce-terms-and-conditions-wrapper {
+	font-size: 13px;
+	color: var(--charity-co-lite);
+	margin: 12px 0;
+}
+
+.charity-checkout--order-pay .woocommerce-error,
+.charity-checkout--order-pay .woocommerce-message,
+.charity-checkout--order-pay .woocommerce-info {
+	border-radius: 10px;
+	padding: 12px 16px;
+	list-style: none;
+	font-size: 13.5px;
+	margin: 0 0 16px;
+}
+
+.charity-checkout__empty-card {
+	text-align: center;
+	max-width: 420px;
+	margin: 0 auto;
+	padding-top: 40px;
+	padding-bottom: 40px;
+}
+
+.charity-checkout__empty-desc {
+	color: var(--charity-co-lite);
+	margin: 0 0 20px;
+}
+
+.charity-checkout__editor-badge {
+	background: #fff7ed;
+	color: #9a3412;
+	border: 1px solid #fed7aa;
+	border-radius: 10px;
+	padding: 10px 14px;
+	font-size: 13px;
+	margin-bottom: 16px;
+	width: 100%;
+}
+
+@media (max-width: 782px) {
+	.charity-checkout__summary {
+		width: 100%;
+		flex: 1 1 100%;
+		order: -1;
+	}
+
+	.charity-checkout__form .form-row.charity-col-half {
+		width: 100%;
+		flex: 1 1 100%;
+	}
+}
+
+/* ==========================================================
+   Order Received ("Thank you") page — reuses the same card/row
+   classes as the checkout summary (.charity-checkout-card,
+   .charity-checkout-row) so both widgets stay visually consistent and
+   share one set of Style controls' worth of default look.
+   ========================================================== */
+
+.charity-order-received {
+	font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.charity-order-received__heading {
+	margin: 0 0 8px;
+	font-size: 32px;
+	font-weight: 700;
+	color: #112B23;
+}
+
+.charity-order-received__subheading {
+	margin: 0;
+	font-size: 16px;
+	color: #5F6F68;
+}
+
+.charity-order-received__intro {
+	margin-bottom: 28px;
+}
+
+.charity-order-received__success-icon {
+	display: inline-flex;
+	color: #0b6e54;
+	margin-bottom: 12px;
+}
+
+.charity-order-received__success-icon svg {
+	width: 40px;
+	height: 40px;
+}
+
+.charity-order-received__cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 20px;
+	align-items: start;
+}
+
+.charity-order-received__address {
+	margin: 0 0 6px;
+	font-size: 14px;
+	color: #112B23;
+	line-height: 1.6;
+}
+
+/* Order item rows — image + title/meta + price, one per line item. */
+.charity-order-received__item {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 12px 0;
+}
+
+.charity-order-received__item + .charity-order-received__item {
+	border-top: 1px solid #f1f3f5;
+}
+
+.charity-order-received__item-img,
+.charity-order-received__item-img img {
+	width: 56px;
+	height: 56px;
+	border-radius: 10px;
+	object-fit: cover;
+	flex-shrink: 0;
+}
+
+.charity-order-received__item-img--placeholder {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: #F3F7F7;
+	color: #5F6F68;
+}
+
+.charity-order-received__item-body {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.charity-order-received__item-title {
+	display: block;
+	color: #0b6e54;
+	font-weight: 600;
+	font-size: 15px;
+	text-decoration: none;
+}
+
+a.charity-order-received__item-title:hover {
+	text-decoration: underline;
+}
+
+.charity-order-received__item-meta {
+	font-size: 13px;
+	color: #5F6F68;
+	margin-top: 2px;
+}
+
+.charity-order-received__item-price {
+	flex-shrink: 0;
+	font-weight: 700;
+	font-size: 15px;
+	color: #112B23;
+}

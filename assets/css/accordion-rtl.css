@@ -1,0 +1,129 @@
+/* ==========================================================
+   Charity — Accordion (Custom Icons) Elementor widget
+   CSS-grid open/close animation; most values overridable
+   from the widget's Style controls.
+   ========================================================== */
+
+.charity-acc {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.charity-acc__item {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    transition: border-color .25s ease;
+}
+
+.charity-acc__title-wrap {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}
+
+.charity-acc__title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    cursor: pointer;
+    background: #fff;
+    /* padding in the transition so the open-state padding change is smooth */
+    transition: background .25s ease, padding .3s ease;
+    -webkit-user-select: none;
+    user-select: none;
+}
+.charity-acc__title:focus-visible {
+    outline: 2px solid #1e5c3a;
+    outline-offset: -2px;
+}
+
+/* Per-item custom icon */
+.charity-acc__item-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #1e5c3a;
+}
+.charity-acc__item-icon svg {
+    fill: currentColor;
+    stroke: currentColor;
+}
+.charity-acc__item-icon i { line-height: 1; }
+
+.charity-acc__title-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+    transition: color .25s ease;
+}
+
+/* Indicator (open/close) */
+.charity-acc__indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #64748b;
+    transition: color .25s ease;
+}
+.charity-acc__indicator svg {
+    fill: currentColor;
+    stroke: currentColor;
+}
+.charity-acc__indicator i { line-height: 1; }
+.charity-acc__ind-closed,
+.charity-acc__ind-open {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.charity-acc__ind-open { display: none; }
+.charity-acc__item.is-open .charity-acc__ind-closed { display: none; }
+.charity-acc__item.is-open .charity-acc__ind-open   { display: inline-flex; }
+
+/* Indicator on the left */
+.charity-acc--ind-left .charity-acc__indicator { order: -1; }
+
+/* ── Content: smooth grid-rows animation ── */
+.charity-acc__content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .3s ease;
+    background: #fff;
+}
+.charity-acc__item.is-open .charity-acc__content {
+    grid-template-rows: 1fr;
+}
+.charity-acc__content-clip {
+    overflow: hidden;
+    min-height: 0;
+}
+.charity-acc__content-inner {
+    padding: 4px 20px 18px;
+    color: #4b5563;
+    line-height: 1.65;
+}
+/* Divider line — lives on the clip layer, OUTSIDE the content padding,
+   so content padding never pushes it around. Only rendered when the
+   widget's "Show Divider" switch is on. */
+.charity-acc--divider .charity-acc__content-clip::before {
+    content: '';
+    display: block;
+    height: 1px;
+    width: 100%;
+    background: #e5e7eb;
+}
+.charity-acc__content-inner > *:first-child { margin-top: 0; }
+.charity-acc__content-inner > *:last-child  { margin-bottom: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+    .charity-acc__content { transition: none; }
+}

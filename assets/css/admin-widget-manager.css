@@ -1,0 +1,189 @@
+/* ==========================================================
+   Charity — Widget Manager admin page
+   Reuses admin.css tokens/header/stats-bar/filter-bar; this file only
+   adds the category sections, widget card grid, and the on/off switch.
+   ========================================================== */
+
+.charity-wm-wrap {
+	padding-bottom: 40px;
+}
+
+/* ── On/off switch (same pattern as the Account Settings toggles,
+      but wired to the brand green tokens instead of hardcoded hex) ── */
+.charity-settings-switch {
+	position: relative;
+	display: inline-block;
+	width: 38px;
+	height: 21px;
+	flex-shrink: 0;
+}
+.charity-settings-switch input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+	position: absolute;
+}
+.charity-settings-switch span {
+	position: absolute;
+	inset: 0;
+	background-color: var(--charity-slate-300);
+	border-radius: var(--charity-radius-pill);
+	transition: var(--charity-transition);
+	cursor: pointer;
+}
+.charity-settings-switch span::before {
+	content: '';
+	box-sizing: border-box;
+	position: absolute;
+	width: 17px;
+	height: 17px;
+	left: 2px;
+	top: 2px;
+	background: #fff;
+	border-radius: 50%;
+	transition: var(--charity-transition);
+	box-shadow: var(--charity-shadow-sm);
+}
+.charity-settings-switch input:checked + span {
+	background-color: var(--charity-accent);
+}
+.charity-settings-switch input:checked + span::before {
+	transform: translateX(17px);
+}
+.charity-settings-switch input:focus-visible + span {
+	box-shadow: 0 0 0 3px rgba(6, 78, 59, .25);
+}
+.charity-wm-switch.is-saving span {
+	opacity: .5;
+	pointer-events: none;
+}
+
+/* ── Category section ── */
+.charity-wm-section {
+	margin-bottom: 30px;
+}
+
+.charity-wm-section__head {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	margin-bottom: 14px;
+}
+
+.charity-wm-section__icon {
+	width: 36px;
+	height: 36px;
+	border-radius: var(--charity-radius-sm);
+	background: var(--charity-accent-bg);
+	color: var(--charity-accent);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 18px;
+	flex-shrink: 0;
+}
+
+.charity-wm-section__head h2 {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--charity-slate-800);
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.charity-wm-section__count {
+	font-size: 11px;
+	font-weight: 700;
+	color: var(--charity-accent);
+	background: var(--charity-accent-bg);
+	border-radius: var(--charity-radius-pill);
+	padding: 1px 9px;
+}
+
+.charity-wm-section__head p {
+	margin: 3px 0 0;
+	font-size: 12.5px;
+	color: var(--charity-slate-500);
+}
+
+/* ── Card grid ── */
+.charity-wm-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 14px;
+}
+
+.charity-wm-card {
+	background: #fff;
+	border: 1px solid var(--charity-slate-200);
+	border-radius: var(--charity-radius);
+	box-shadow: var(--charity-shadow-sm);
+	padding: 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	transition: var(--charity-transition);
+}
+
+.charity-wm-card:hover {
+	box-shadow: var(--charity-shadow-md);
+	border-color: var(--charity-accent-border);
+}
+
+.charity-wm-card.is-disabled {
+	background: var(--charity-slate-50);
+}
+.charity-wm-card.is-disabled .charity-wm-card__title,
+.charity-wm-card.is-disabled .charity-wm-card__icon {
+	opacity: .5;
+}
+
+.charity-wm-card__top {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 10px;
+	margin-bottom: 6px;
+}
+
+/* Higher specificity than Elementor's own icon-font base rule
+   ([class*=" eicon-"] { display: inline-block; }), which loads after this
+   file and would otherwise win the cascade at equal specificity and
+   silently turn this back into inline-block — leaving the glyph pinned to
+   the top-left instead of centered in the box. */
+span.charity-wm-card__icon {
+	width: 38px;
+	height: 38px;
+	border-radius: var(--charity-radius-sm);
+	background: var(--charity-accent-bg);
+	color: var(--charity-accent);
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	font-size: 19px;
+	line-height: 1;
+	flex-shrink: 0;
+	transition: var(--charity-transition);
+}
+
+.charity-wm-card__title {
+	font-size: 13.5px;
+	font-weight: 600;
+	color: var(--charity-slate-800);
+	line-height: 1.35;
+	transition: var(--charity-transition);
+}
+
+.charity-wm-card.charity-wm-hidden {
+	display: none;
+}
+
+.charity-wm-empty-search {
+	text-align: center;
+	color: var(--charity-slate-500);
+	padding: 30px 0;
+	font-size: 13px;
+}

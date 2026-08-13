@@ -1,0 +1,137 @@
+/* ==========================================================
+   Charity Contact Submissions — admin screen
+   ========================================================== */
+
+.charity-contact {
+	max-width: 1100px;
+}
+
+/* ── Hero ── */
+.charity-contact-hero {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	background: linear-gradient(120deg, var(--charity-accent, #064e3b), var(--charity-accent-light, #0b6e54));
+	border-radius: 14px;
+	padding: 26px 30px;
+	margin: 16px 0 20px;
+	color: #fff;
+}
+.charity-contact-hero h1 { color: #fff; font-size: 23px; font-weight: 700; margin: 0 0 6px; padding: 0; }
+.charity-contact-hero p { margin: 0; max-width: 600px; font-size: 13px; opacity: 0.9; }
+.charity-contact-hero__badge.dashicons { font-size: 54px; width: 54px; height: 54px; opacity: 0.35; flex-shrink: 0; }
+
+/* ── Toolbar ── */
+.charity-contact-toolbar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 14px;
+}
+.charity-contact-toolbar .button .dashicons {
+	font-size: 15px;
+	width: 15px;
+	height: 15px;
+	vertical-align: text-bottom;
+	margin-right: 2px;
+}
+.charity-contact-bulk-delete-btn.button:hover {
+	border-color: #b42318;
+	color: #b42318;
+}
+
+/* ── Empty state ── */
+.charity-contact-empty {
+	background: #fff;
+	border: 1px dashed #d5dbe0;
+	border-radius: 12px;
+	padding: 50px 20px;
+	text-align: center;
+	color: #646970;
+}
+.charity-contact-empty .dashicons { font-size: 36px; width: 36px; height: 36px; opacity: .5; margin-bottom: 8px; }
+
+/* ── List table ── */
+.charity-contact-table { border-radius: 10px; overflow: hidden; }
+.charity-contact-col-check { width: 24px; }
+.charity-contact-col-status { width: 18px; padding-right: 0 !important; }
+.charity-contact-col-actions { width: 70px; white-space: nowrap; }
+.charity-contact-col-actions .dashicons { font-size: 16px; width: 16px; height: 16px; color: #787c82; }
+.charity-contact-col-actions a { margin-right: 8px; }
+.charity-contact-col-actions a:hover .dashicons { color: var(--charity-accent-light, #0b6e54); }
+
+.charity-contact-row--unread td { font-weight: 600; }
+.charity-contact-dot {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--charity-accent-light, #0b6e54);
+}
+.charity-contact-muted { color: #646970; font-weight: 400; }
+
+.charity-contact-badge {
+	display: inline-block;
+	padding: 2px 9px;
+	border-radius: 100px;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: .3px;
+}
+.charity-contact-badge--ok { background: #e6f4ea; color: #0b6e54; }
+.charity-contact-badge--fail { background: #fde8e8; color: #b42318; }
+
+.charity-contact-pagination { margin-top: 16px; }
+.charity-contact-pagination .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 30px;
+	height: 30px;
+	padding: 0 6px;
+	margin-right: 4px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background: #fff;
+	text-decoration: none;
+}
+.charity-contact-pagination .page-numbers.current { background: var(--charity-accent-light, #0b6e54); border-color: var(--charity-accent-light, #0b6e54); color: #fff; }
+
+/* ── Detail screen ── */
+.charity-contact-back {
+	display: inline-block;
+	margin: 16px 0 10px;
+	text-decoration: none;
+	font-size: 13px;
+}
+
+.charity-contact-detail {
+	background: #fff;
+	border: 1px solid #e2e5e9;
+	border-radius: 12px;
+	padding: 26px 28px;
+	max-width: 760px;
+}
+.charity-contact-detail__head {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+.charity-contact-detail__head h1 { margin: 0; font-size: 20px; }
+.charity-contact-detail__meta { color: #646970; font-size: 13px; margin: 6px 0 18px; }
+
+.charity-contact-fields-table { margin-bottom: 18px; border: 1px solid #e2e5e9; }
+.charity-contact-fields-table th {
+	width: 160px;
+	text-align: left;
+	vertical-align: top;
+	color: #646970;
+	font-weight: 600;
+	padding: 10px 14px;
+}
+.charity-contact-fields-table td { padding: 10px 14px; word-break: break-word; }
+
+.charity-contact-detail .button { margin-right: 8px; }

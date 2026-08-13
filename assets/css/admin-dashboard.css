@@ -1,0 +1,152 @@
+/* ==========================================================
+   Charity Dashboard — top-level admin overview
+   Hero + a grid of cards, one per registered tool
+   ========================================================== */
+
+.charity-dash {
+	max-width: 1100px;
+}
+
+/* ── Hero ── */
+.charity-dash-hero {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	background: linear-gradient(120deg, var(--charity-accent-dark, #064e3b), var(--charity-accent-light, #0b6e54));
+	border-radius: 14px;
+	padding: 26px 30px;
+	margin: 16px 0 24px;
+	color: #fff;
+}
+
+.charity-dash-hero h1 {
+	color: #fff;
+	font-size: 23px;
+	font-weight: 700;
+	margin: 0 0 6px;
+	padding: 0;
+}
+
+.charity-dash-hero p {
+	margin: 0;
+	max-width: 600px;
+	font-size: 13px;
+	opacity: 0.9;
+}
+
+.charity-dash-hero__badge.dashicons {
+	font-size: 54px;
+	width: 54px;
+	height: 54px;
+	opacity: 0.35;
+	flex-shrink: 0;
+}
+
+.charity-dash-hero__docs-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	flex-shrink: 0;
+	padding: 10px 18px;
+	background: #fff;
+	color: var(--charity-accent-light, #0b6e54);
+	font-size: 13px;
+	font-weight: 600;
+	border-radius: 999px;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background 0.15s ease;
+}
+
+.charity-dash-hero__docs-btn:hover,
+.charity-dash-hero__docs-btn:focus {
+	background: #eef6f2;
+	color: var(--charity-accent-dark, #064e3b);
+}
+
+.charity-dash-hero__docs-btn .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+/* ── Card grid ── */
+.charity-dash-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 16px;
+}
+
+.charity-dash-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	background: #fff;
+	border: 1px solid #e2e5e9;
+	border-radius: 12px;
+	padding: 20px 22px;
+	text-decoration: none;
+	transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.charity-dash-card:hover {
+	border-color: var(--charity-accent-light, #0b6e54);
+	box-shadow: 0 6px 18px rgba(6, 78, 59, .1);
+	transform: translateY(-2px);
+}
+
+.charity-dash-card__icon.dashicons {
+	font-size: 26px;
+	width: 26px;
+	height: 26px;
+	color: var(--charity-accent-light, #0b6e54);
+	margin-bottom: 4px;
+}
+
+.charity-dash-card__title {
+	font-size: 15px;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+.charity-dash-card__desc {
+	font-size: 12.5px;
+	color: #646970;
+	line-height: 1.5;
+}
+
+.charity-dash-card__arrow.dashicons {
+	position: absolute;
+	top: 20px;
+	right: 18px;
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	color: #c3c8cd;
+	transition: transform .18s ease, color .18s ease;
+}
+
+.charity-dash-card:hover .charity-dash-card__arrow.dashicons {
+	color: var(--charity-accent-light, #0b6e54);
+	transform: translateX(3px);
+}
+
+/* ── Empty state ── */
+.charity-dash-empty {
+	background: #fff;
+	border: 1px dashed #d5dbe0;
+	border-radius: 12px;
+	padding: 50px 20px;
+	text-align: center;
+	color: #646970;
+}
+
+.charity-dash-empty .dashicons {
+	font-size: 36px;
+	width: 36px;
+	height: 36px;
+	opacity: .5;
+	margin-bottom: 8px;
+}

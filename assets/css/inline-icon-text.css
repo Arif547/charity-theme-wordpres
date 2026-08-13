@@ -1,0 +1,48 @@
+/* ==========================================================
+   Charity Inline Icon Text
+   Plain/highlighted text flows normally inline; each icon is a
+   single inline-flex badge — NOT nested inside another flex
+   wrapper, so vertical-align actually works on it (a flex ITEM
+   ignores vertical-align per spec, but this badge is a direct
+   inline child of the text, not a flex item of anything).
+   ========================================================== */
+
+.charity-iit {
+    line-height: 1.6;
+}
+
+.charity-iit__text,
+.charity-iit__hl {
+    white-space: pre-wrap;
+}
+
+.charity-iit__hl {
+    color: #1a1a1a;
+}
+
+.charity-iit__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    box-sizing: border-box;
+    padding: 6px;
+    border-radius: 50%;
+    background: #e2f0ea;
+    color: #1a1a1a;
+    line-height: 0;
+    margin: 0 6px;
+}
+
+.charity-iit__badge svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+    stroke: currentColor;
+    flex-shrink: 0;
+}
+
+.charity-iit__badge i {
+    font-size: 14px;
+    line-height: 1;
+}

@@ -1,0 +1,100 @@
+/* ==========================================================
+   Charity — Shared Grid Pagination (numbered)
+   Kept only for the .charity-grid-pagination numbered-pagination
+   chrome shared with the Blog widget (see inc/elementor-registry.php's
+   charity_grid_pagination_templates() and get_style_depends() in
+   inc/elementor-widgets/widget-blog.php) — blog.css only overrides
+   display in slider mode, the base look lives here. Most values are
+   overridable from the widget's Style controls.
+   ========================================================== */
+
+/* ── Grid pagination (numbered) ── */
+.charity-grid-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 28px;
+}
+
+/* Sizing is padding-driven (no fixed height) so the widgets' per-type
+   padding controls can freely grow/shrink the buttons; min-width keeps
+   single-digit numbers square-ish at the default padding.
+   Both <button> (client-side band pagination) and <a>/<span> (Current
+   Archive's real, server-paginated nav) share these rules so every Style
+   tab control applies identically regardless of source. */
+.charity-grid-pagination button,
+.charity-grid-pagination a,
+.charity-grid-pagination span[aria-disabled] {
+    min-width: 38px;
+    padding: 10px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.charity-grid-pagination button:hover:not(:disabled):not(.active),
+.charity-grid-pagination a:hover:not(.active) {
+    border-color: #1a1a1a;
+    color: #1a1a1a;
+}
+
+.charity-grid-pagination button.active,
+.charity-grid-pagination a.active {
+    background: #1a1a1a;
+    border-color: #1a1a1a;
+    color: #fff;
+    cursor: default;
+}
+
+.charity-grid-pagination button:disabled,
+.charity-grid-pagination span[aria-disabled] {
+    opacity: .4;
+    cursor: default;
+}
+
+/* fill:currentColor keeps picked icons (FA/uploaded SVG) visible; the
+   default chevrons are unaffected — their paths carry their own
+   fill="none" stroke="currentColor" attributes. */
+.charity-grid-pagination button svg,
+.charity-grid-pagination a svg,
+.charity-grid-pagination span[aria-disabled] svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+    stroke: currentColor;
+}
+
+.charity-grid-pagination button i,
+.charity-grid-pagination a i,
+.charity-grid-pagination span[aria-disabled] i {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.charity-grid-pagination__prev,
+.charity-grid-pagination__next {
+    gap: 6px;
+}
+
+/* No line-height here — it must inherit from the button so the widgets'
+   "Text Typography" line-height control actually applies to the label. */
+.charity-grid-pagination__label {
+    white-space: nowrap;
+}
+
+/* Hidden icon/text templates the JS lifts into the buttons it builds */
+.charity-pg-tpl {
+    display: none !important;
+}

@@ -1,0 +1,22 @@
+.charity-impact-counter {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: 8px;
+}
+.charity-impact-counter__icon {
+	display: inline-flex;
+}
+.charity-impact-counter__icon svg {
+	fill: currentColor;
+}
+.charity-impact-counter__number {
+	font-size: 40px;
+	font-weight: 700;
+	line-height: 1.1;
+	font-variant-numeric: tabular-nums;
+}
+.charity-impact-counter__label {
+	font-size: .9375rem;
+}

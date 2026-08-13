@@ -1,0 +1,412 @@
+/* ==========================================================
+   Charity — Blog Posts (Grid / Slider) Elementor widget
+   Image-top blog cards with date/category meta, title and a
+   "Read Story" pill button. Layout switches per device between
+   grid and slider (see initMix in slider.js).
+   ========================================================== */
+
+.charity-blog {
+    position: relative;
+}
+
+/* ── Grid mode: the swiper wrapper becomes a CSS grid ── */
+.charity-blog.charity-mix--grid .swiper-wrapper {
+    display: grid !important;
+    grid-template-columns: repeat(var(--charity-w-blog-cols, 3), 1fr);
+    gap: var(--charity-w-blog-gap, 24px);
+    transform: none !important;
+    width: auto !important;
+    box-sizing: border-box;
+}
+
+.charity-blog.charity-mix--grid .swiper-slide {
+    width: auto !important;
+    margin: 0 !important;
+    height: auto;
+}
+
+.charity-blog.charity-mix--grid .charity-slider__nav,
+.charity-blog.charity-mix--grid .charity-slider__dots {
+    display: none !important;
+}
+
+/* Numbered pagination only exists in grid mode; in slider mode the
+   dots/arrows take over (JS also hides it, this covers pre-JS render) */
+.charity-blog:not(.charity-mix--grid) .charity-grid-pagination {
+    display: none;
+}
+
+.charity-blog.charity-mix--grid .charity-slider__swiper {
+    overflow: visible;
+}
+
+/* Equal-height slides in slider mode */
+.charity-blog .swiper-slide {
+    height: auto;
+    display: flex;
+}
+
+.charity-blog .swiper-slide>.charity-blog-card {
+    width: 100%;
+}
+
+/* ── Card ──
+   Colors flow through CSS variables so the Card Design presets can set
+   their own defaults (e.g. Overlay → white text) while a color picked in
+   the widget's controls (set on .charity-blog, a closer ancestor) always
+   wins in every preset. */
+.charity-blog-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    height: 100%;
+    box-sizing: border-box;
+    background: var(--charity-w-blog-card-bg, #fff);
+    border: 1px solid #eef0f3;
+    border-radius: 16px;
+    padding: 12px 12px 16px;
+}
+
+/* Grouping wrapper for meta+title+excerpt — invisible (children act as
+   direct body children) except in the Overlay design. */
+.charity-blog-card__content {
+    display: contents;
+}
+
+/* Content area (meta, title, excerpt, button) — has its own padding control */
+.charity-blog-card__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.charity-blog-card__media {
+    position: relative;
+    display: block;
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Optional tint/gradient on top of the image — off unless the widget's
+   "Image Overlay" switch is on; background itself comes entirely from the
+   "Overlay Background" control (Classic/Gradient), nothing hardcoded here. */
+.charity-blog-card__media-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.charity-blog-card__media img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+    transition: transform .5s cubic-bezier(.4, 0, .2, 1);
+}
+
+.charity-blog--zoom .charity-blog-card:hover .charity-blog-card__media img {
+    transform: scale(1.05);
+}
+
+.charity-blog-card__placeholder {
+    display: block;
+    width: 100%;
+    height: 240px;
+    background: linear-gradient(135deg, #e2e8f0, #f1f5f9);
+}
+
+/* ── Meta ── */
+.charity-blog-card__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-size: 13.5px;
+}
+
+.charity-blog-card__date {
+    color: var(--charity-w-blog-date-c, #374151);
+}
+
+.charity-blog-card__cat {
+    color: var(--charity-w-blog-cat-c, #374151);
+}
+
+.charity-blog-card__date,
+.charity-blog-card__cat {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.4;
+}
+
+.charity-blog-card__date-icon,
+.charity-blog-card__cat-icon {
+    display: inline-flex;
+    align-items: center;
+    line-height: 0;
+    color: inherit;
+}
+
+.charity-blog-card__date-icon svg,
+.charity-blog-card__cat-icon svg {
+    fill: currentColor;
+    stroke: currentColor;
+}
+
+/* ── Title & excerpt ── */
+.charity-blog-card__title {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--charity-w-blog-title-c, #1a1a1a);
+    letter-spacing: -.2px;
+    transition: color .25s ease;
+}
+
+.charity-blog-card__title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.charity-blog-card__excerpt {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--charity-w-blog-excerpt-c, #6b7280);
+}
+
+/* ── Read Story pill button ── */
+.charity-blog-card__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    background: #1a1a1a;
+    color: #fff;
+    border-radius: 100px;
+    padding: 7px 8px 7px 18px;
+    text-decoration: none;
+    transition: background .25s ease;
+}
+
+.charity-blog-card__btn:hover {
+    background: #000000;
+    color: #fff;
+}
+
+.charity-blog-card__btn-text {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    line-height: 1;
+    color: #fff;
+}
+
+.charity-blog-card__btn-circle {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1.5px solid transparent;
+    background: #fff;
+    color: #1a1a1a;
+    transition: transform .25s ease;
+}
+
+.charity-blog-card:hover .charity-blog-card__btn-circle {
+    transform: translate(1px, -1px);
+}
+
+.charity-blog-card__btn svg,
+.charity-blog-card__btn-circle svg {
+    fill: currentColor;
+    stroke: currentColor;
+}
+
+.charity-blog-card__btn i {
+    line-height: 1;
+}
+
+/* ==========================================================
+   Card Design presets (widget's "Card Design" select —
+   prefix class charity-blog--style-* on the widget wrapper)
+   ========================================================== */
+
+/* ── Overlay: photo fills the card, meta+title bottom-left on a
+      dark gradient, button bottom-right ── */
+.charity-blog--style-overlay {
+    --charity-w-blog-title-c: #fff;
+    --charity-w-blog-date-c: rgba(255, 255, 255, .92);
+    --charity-w-blog-cat-c: rgba(255, 255, 255, .92);
+    --charity-w-blog-excerpt-c: rgba(255, 255, 255, .85);
+    --charity-w-blog-card-bg: #0f172a;
+}
+
+.charity-blog--style-overlay .charity-blog-card {
+    position: relative;
+    overflow: hidden;
+    padding: 0 !important;
+    border: none !important;
+    min-height: var(--charity-w-blog-img-h, 240px);
+}
+
+.charity-blog--style-overlay .charity-blog-card__media {
+    position: absolute;
+    inset: 0;
+    margin: 0 !important;
+    border-radius: 0;
+}
+
+.charity-blog--style-overlay .charity-blog-card__media img,
+.charity-blog--style-overlay .charity-blog-card__placeholder {
+    width: 100%;
+    height: 100% !important;
+}
+
+/* Full-image scrim — the background itself is NOT hardcoded here: it comes
+   from the widget's "Overlay Background" control (which carries the default
+   bottom dark-fade gradient), so it's fully editable from the Style tab. */
+.charity-blog--style-overlay .charity-blog-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.charity-blog--style-overlay .charity-blog-card__body {
+    position: relative;
+    z-index: 2;
+    margin-top: auto;
+    flex: 0 0 auto;
+    /* hug the content at the bottom — never stretch to fill the card
+                             (base .charity-blog-card__body has flex:1, which pushed a wrapped
+                             button to the card's very bottom leaving a huge gap) */
+    flex-direction: row;
+    flex-wrap: wrap;
+    /* narrow card: button drops below the text instead of squeezing it */
+    align-items: flex-end;
+    align-content: flex-end;
+    justify-content: space-between;
+    padding: 18px 20px;
+}
+
+.charity-blog--style-overlay .charity-blog-card__content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    flex: 1 1 200px;
+    /* text keeps at least ~200px, else the button wraps */
+}
+
+.charity-blog--style-overlay .charity-blog-card__meta {
+    gap: 18px;
+    font-size: 13px;
+}
+
+.charity-blog--style-overlay .charity-blog-card__btn {
+    margin-top: 0;
+    flex-shrink: 0;
+    /* wide card: right via space-between; wrapped row: sits left */
+}
+
+@media (max-width: 767px) {
+    .charity-blog--style-overlay .charity-blog-card__body {
+        padding: 14px 16px;
+    }
+
+    .charity-blog--style-overlay .charity-blog-card__title {
+        font-size: 18px;
+    }
+}
+
+/* ── Editorial: image framed in the card, date & category move to a
+      small-caps footer row under a top border (like a byline) ── */
+.charity-blog--style-framed .charity-blog-card__meta {
+    order: 20;
+    margin-top: auto;
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #eef0f3;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    font-size: 11.5px;
+}
+
+.charity-blog--style-framed .charity-blog-card__btn {
+    order: 15;
+    margin-top: 0;
+}
+
+/* ── Minimal: no card box at all — bare image + text, editorial feel ── */
+.charity-blog--style-minimal {
+    --charity-w-blog-card-bg: transparent;
+}
+
+.charity-blog--style-minimal .charity-blog-card {
+    border: none !important;
+    padding: 0 !important;
+    border-radius: 0;
+    box-shadow: none !important;
+}
+
+.charity-blog--style-minimal .charity-blog-card__media {
+    border-radius: 14px;
+}
+
+.charity-blog--style-minimal .charity-blog-card__meta {
+    letter-spacing: .6px;
+    font-size: 12px;
+    gap: 10px;
+}
+
+/* ── Title Length Limit (see the widget's "Title Length Limit" control) ──
+   Shared pattern — see charity_register_title_limit_controls() in
+   inc/elementor-registry.php for every widget that uses this class. */
+.charity-title-line-clamp {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.charity-title-clamp {
+    position: relative;
+}
+.charity-title-clamp:hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    margin-bottom: 8px;
+    background: #111827;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: normal;
+    width: max-content;
+    max-width: 260px;
+    z-index: 20;
+    pointer-events: none;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .18);
+}
+/* Same reasoning as grid-pagination.css — only the "Overlay" card style clips
+   (overflow:hidden), but this rule is harmless on styles that don't. */
+.charity-blog-card:has(.charity-title-clamp:hover) {
+    overflow: visible;
+}

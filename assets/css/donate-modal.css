@@ -1,0 +1,205 @@
+.charity-donate-modal[hidden] {
+	display: none;
+}
+
+.charity-donate-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+}
+
+.charity-donate-modal__overlay {
+	position: absolute;
+	inset: 0;
+	background: var(--charity-donate-modal-overlay, rgba(15, 51, 39, 0.55));
+}
+
+.charity-donate-modal__dialog {
+	position: relative;
+	width: 100%;
+	max-width: var(--charity-donate-modal-width, 420px);
+	max-height: 90vh;
+	overflow-y: auto;
+	background: var(--charity-donate-modal-bg, #fff);
+	border-radius: var(--charity-donate-modal-radius, 16px);
+	padding: var(--charity-donate-modal-pad-t, 28px) var(--charity-donate-modal-pad-r, 24px) var(--charity-donate-modal-pad-b, 24px) var(--charity-donate-modal-pad-l, 24px);
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+	animation: charity-donate-modal-in 0.18s ease;
+}
+
+@keyframes charity-donate-modal-in {
+	from {
+		opacity: 0;
+		transform: translateY(12px) scale(0.98);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* !important throughout this file (close/title/subtitle/tile/submit):
+   Elementor's global Kit CSS ships tag-based rules —
+   ".elementor-kit-{id} h2", "... p", and critically
+   ".elementor-kit-{id} button, ... input[type=button], ...
+   input[type=submit], ... .elementor-button" — each a class+element
+   selector (specificity 0,1,1) that beats a plain single BEM class
+   (0,1,0) regardless of load order. That "button" rule in particular
+   repaints EVERY <button> on any Elementor-built page (accent color,
+   2px border, 25px radius, 15px/30px padding, accent font) — which is
+   why this modal looked fine on the plain (non-Elementor) Campaigns
+   archive template but broke on the Elementor-built homepage: the Kit
+   CSS only loads on pages Elementor actually renders. Same root cause,
+   same fix already used for WP core's admin dashicon override elsewhere
+   in this theme (see the "branch-7" comment in campaigns-admin.css). */
+.charity-donate-modal__close {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	width: var(--charity-donate-modal-close-size, 32px) !important;
+	height: var(--charity-donate-modal-close-size, 32px) !important;
+	border: none !important;
+	border-radius: 999px !important;
+	background: var(--charity-donate-modal-close-bg, #f5f4f0) !important;
+	color: var(--charity-donate-modal-close-color, #1d1d1f) !important;
+	font-family: inherit !important;
+	font-size: 1.25rem !important;
+	font-weight: 400 !important;
+	line-height: 1 !important;
+	padding: 0 !important;
+	cursor: pointer;
+	flex-shrink: 0;
+}
+.charity-donate-modal__close:hover {
+	filter: brightness(0.95);
+}
+
+.charity-donate-modal__title {
+	margin: 0 32px 4px 0;
+	font-family: var(--charity-donate-modal-title-font, inherit) !important;
+	font-weight: var(--charity-donate-modal-title-weight, 700) !important;
+	font-size: var(--charity-donate-modal-title-size, 1.25rem) !important;
+	color: var(--charity-donate-modal-title, #1d1d1f) !important;
+}
+
+.charity-donate-modal__subtitle {
+	margin: 0 0 18px;
+	font-size: var(--charity-donate-modal-subtitle-size, 0.875rem) !important;
+	color: var(--charity-donate-modal-subtitle-color, #6e6e73) !important;
+}
+.charity-donate-modal__subtitle[hidden] {
+	display: none;
+}
+
+.charity-donate-modal__tiles {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 10px;
+	margin-bottom: 14px;
+}
+.charity-donate-modal__tile {
+	border: 1px solid var(--charity-donate-modal-tile-border, #e5e7eb) !important;
+	background: var(--charity-donate-modal-tile-bg, #f5f4f0) !important;
+	color: var(--charity-donate-modal-tile-color, #1d1d1f) !important;
+	border-radius: var(--charity-donate-modal-tile-radius, 10px) !important;
+	padding: 14px 8px !important;
+	font-family: inherit !important;
+	font-size: var(--charity-donate-modal-tile-size, 0.9375rem) !important;
+	font-weight: 700 !important;
+	line-height: normal !important;
+	cursor: pointer;
+	text-align: center;
+	transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.charity-donate-modal__tile.is-active {
+	background: var(--charity-donate-bg, #e8722c) !important;
+	border-color: var(--charity-donate-bg, #e8722c) !important;
+	color: var(--charity-donate-color, #fff) !important;
+}
+
+.charity-donate-modal__custom-wrap {
+	margin-bottom: 16px;
+}
+.charity-donate-modal__custom-input {
+	width: 100%;
+	padding: 12px 14px;
+	border: 1px solid var(--charity-donate-modal-input-border, #e5e7eb);
+	border-radius: var(--charity-donate-modal-input-radius, 10px);
+	font-size: 1rem;
+}
+.charity-donate-modal__custom-input.is-active {
+	border-color: var(--charity-donate-bg, #e8722c);
+}
+
+.charity-donate-modal__error {
+	margin: -8px 0 14px;
+	padding: 8px 12px;
+	background: #fdf2f1;
+	border: 1px solid #f6d9d5;
+	border-radius: 8px;
+	color: #b3261e;
+	font-size: 0.8125rem;
+	font-weight: 600;
+}
+.charity-donate-modal__error[hidden] {
+	display: none;
+}
+
+.charity-donate-modal__checkbox-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin-bottom: 14px;
+	font-size: 0.8125rem;
+	line-height: 1.4;
+	color: #4b5563;
+	cursor: pointer;
+}
+.charity-donate-modal__checkbox-row input[type="checkbox"] {
+	flex-shrink: 0;
+	margin-top: 2px;
+	width: 16px;
+	height: 16px;
+	accent-color: var(--charity-donate-bg, #e8722c);
+	cursor: pointer;
+}
+.charity-donate-modal__fee-amount {
+	font-weight: 700;
+	color: #1d1d1f;
+}
+
+.charity-donate-modal__submit {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	padding: 14px !important;
+	border: none !important;
+	background: var(--charity-donate-bg, #e8722c) !important;
+	color: var(--charity-donate-color, #fff) !important;
+	font-family: var(--charity-donate-font, inherit) !important;
+	font-weight: var(--charity-donate-weight, 700) !important;
+	font-size: var(--charity-donate-size, 1rem) !important;
+	line-height: normal !important;
+	border-radius: var(--charity-donate-radius, 999px) !important;
+	cursor: pointer;
+	transition: filter 0.15s ease, opacity 0.15s ease;
+}
+.charity-donate-modal__submit:hover {
+	filter: brightness(1.08);
+}
+.charity-donate-modal__submit:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+	filter: none;
+}
+
+@media (max-width: 380px) {
+	.charity-donate-modal__tiles {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}

@@ -1,0 +1,20 @@
+/* ==========================================================
+   Charity — Archive Title
+   Minimal base layout; colors/typography/spacing are all
+   controlled from the widget's own Style tab.
+   ========================================================== */
+.charity-archive-title-wrap {
+	width: 100%;
+}
+
+.charity-archive-title {
+	margin: 0;
+}
+
+.charity-archive-title__desc {
+	width: 100%;
+}
+
+.charity-archive-title__desc p {
+	margin: 0;
+}

@@ -1,0 +1,20 @@
+.charity-donate-btn-wrap {
+	display: flex;
+}
+.charity-donate-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	text-decoration: none;
+	border: none;
+	font-family: inherit;
+	cursor: pointer;
+	transition: background-color .15s ease, color .15s ease, transform .15s ease;
+}
+.charity-donate-btn:active {
+	transform: translateY(1px);
+}
+.charity-donate-btn svg {
+	width: 1em;
+	height: 1em;
+}

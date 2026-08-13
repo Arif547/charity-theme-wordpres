@@ -1,0 +1,119 @@
+/* ==========================================================
+   Charity Header Account Button
+   Logged-out: "Log In" + icon-circle (icon is user-chosen via the
+   widget's Icon control — defaults to a person icon, may render as
+   either an <svg> or an <i> font-icon depending on the icon library
+   picked, so both are sized/colored here).
+   Logged-in: display name + avatar circle.
+   All colors/sizes below are safe fallbacks — the widget's own
+   Style controls always output more specific {{WRAPPER}}-scoped
+   rules that win in the cascade.
+   ========================================================== */
+
+/* The <a> below is inline-flex, so Elementor's own wrapper div (which has
+   the theme's normal line-height, e.g. ~1.5) leaves phantom descender
+   space underneath it — most visible once the avatar circle makes the
+   button small and tight, like in the mobile header. Scoped to just this
+   widget's own wrapper class (Elementor auto-adds it per widget type), so
+   it can't affect line-height on any other widget's container. */
+.elementor-widget-charity_header_account > .elementor-widget-container {
+	line-height: 0;
+}
+
+.charity-header-account {
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	gap: 10px;
+	padding: 4px 20px 4px 4px;
+	background: #1a1a1a;
+	color: #ffffff;
+	border: 0 solid transparent;
+	border-radius: 999px;
+	font-size: 13px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: .3px;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.charity-header-account:hover {
+	background: #000000;
+	color: #ffffff;
+}
+
+.charity-header-account__name {
+	line-height: 1;
+}
+
+.charity-header-account__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	overflow: hidden;
+}
+
+.charity-header-account__icon--arrow {
+	background: #ffffff;
+	color: #112B23;
+	transition: background-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+.charity-header-account__icon--arrow svg {
+	width: 15px;
+	height: 15px;
+	display: block;
+	fill: currentColor;
+	stroke: currentColor;
+}
+
+.charity-header-account__icon--arrow i {
+	font-size: 15px;
+	line-height: 1;
+}
+
+.charity-header-account__icon--avatar {
+	background: rgba(255, 255, 255, 0.2);
+	border: 2px solid #ffffff;
+	box-sizing: border-box;
+}
+
+.charity-header-account__icon--avatar img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+/* ── Default-header instance (Appearance → Customize → Header → Account
+   Button) — driven by the --charity-ha-* custom properties charity_dynamic_css()
+   writes to :root from the matching theme_mods. Scoped under .site-header so
+   it can never affect the Elementor-widget usage, which renders inside a
+   Theme Builder header template (not .site-header) and is styled entirely
+   by its own per-instance {{WRAPPER}} controls instead. ── */
+.site-header .charity-header-account {
+	background: var(--charity-ha-bg, #1a1a1a);
+	color: var(--charity-ha-color, #ffffff);
+	border-radius: var(--charity-ha-radius, 999px);
+}
+
+.site-header .charity-header-account:hover {
+	background: var(--charity-ha-bg-hover, #000000);
+	color: var(--charity-ha-color, #ffffff);
+}
+
+.site-header .charity-header-account .charity-header-account__icon {
+	width: var(--charity-ha-circle-size, 36px);
+	height: var(--charity-ha-circle-size, 36px);
+}
+
+.site-header .charity-header-account .charity-header-account__icon--arrow {
+	background: var(--charity-ha-icon-bg, #ffffff);
+	color: var(--charity-ha-icon-color, #112B23);
+}

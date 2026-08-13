@@ -1,0 +1,180 @@
+/* ==========================================================
+   Charity Contact Form — Elementor widget
+   Field row (custom % width per field, e.g. 25/33/50/70/100 —
+   the widget's Width slider sets it inline per field), inputs/
+   textarea/select, checkbox, submit button, messages.
+   ========================================================== */
+
+.charity-contact-form {
+	width: 100%;
+}
+
+/* ── Field row — flexbox with a classic "gutter" pair (container
+      pulls in, each field pads back out by the same amount) instead
+      of the `gap` property, so arbitrary widths like 33% or 70% stay
+      exact — a plain flex `gap` would eat into percentage widths and
+      wrap a field that was meant to still fit on the same row.
+      Column Gap / Row Gap controls (Style tab) set the margin/padding
+      and margin-bottom below. ── */
+.charity-contact-fields {
+	display: flex;
+	flex-wrap: wrap;
+}
+
+.charity-contact-field {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+	min-width: 0;
+}
+
+.charity-contact-field__label {
+	display: block;
+	font-size: 13.5px;
+	font-weight: 600;
+}
+
+.charity-contact-field__req {
+	line-height: 1;
+}
+
+.charity-contact-field__error {
+	display: block;
+	font-size: 12px;
+	color: #dc2626;
+	min-height: 0;
+}
+/* Empty (no error yet) — remove it from the flex layout entirely so it
+   doesn't still eat a Label ↔ Field Gap's worth of space below the field. */
+.charity-contact-field__error:empty {
+	display: none;
+}
+
+/* ── Inputs / textarea / select ── */
+.charity-contact-input,
+.charity-contact-textarea,
+.charity-contact-select {
+	width: 100%;
+	box-sizing: border-box;
+	border: 1px solid #d5dbe0;
+	background: #ffffff;
+	color: #1d2327;
+	font: inherit;
+	font-size: 14px;
+	outline: none;
+	transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.charity-contact-textarea {
+	height: 120px;
+	resize: vertical;
+}
+
+.charity-contact-select {
+	appearance: none;
+	-webkit-appearance: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='14' height='14'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 14px center;
+	padding-right: 38px !important;
+}
+
+/* Error state wins over both the default border AND the focus ring —
+   the field stays flagged red until the value is actually corrected. */
+.charity-contact-field.has-error .charity-contact-input,
+.charity-contact-field.has-error .charity-contact-textarea,
+.charity-contact-field.has-error .charity-contact-select {
+	border-color: #dc2626;
+}
+
+/* ── Checkbox field ── */
+.charity-contact-checkbox {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	cursor: pointer;
+}
+.charity-contact-checkbox input {
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+	margin-top: 3px;
+	cursor: pointer;
+}
+.charity-contact-checkbox span {
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+/* ── Honeypot — off-screen, not display:none (some bots skip that) ── */
+.charity-contact-hp {
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+/* ── Messages ── */
+.charity-contact-msg {
+	padding: 10px 14px;
+	border-radius: 8px;
+	font-size: 13.5px;
+	line-height: 1.5;
+	margin-top: 16px;
+}
+
+/* ── Submit button ──
+   The button is a Button under the hood (.etb-button / .etb-arrow-circle
+   — same classes as charity-button.php) so both widgets share one look and
+   one set of Style controls. Button only defines these base rules
+   via an inline <style> in its own render(), which isn't on the page when
+   Contact Form is used alone — so the same base rules are duplicated here
+   to keep Contact Form self-sufficient. */
+/* margin-top comes entirely from the widget's "Gap Above Button" control
+   (Style → Layout) — no static fallback here, same pattern as Row/Column Gap. */
+.charity-contact-form__foot {
+	display: flex;
+}
+
+.etb-button {
+	display: inline-flex;
+	align-items: center;
+	font-family: inherit;
+	text-decoration: none;
+	transition: all 0.25s ease;
+}
+
+.etb-arrow-circle {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	transition: all 0.3s ease; /* overridden by the Icon Transition control */
+}
+
+.etb-arrow-circle svg {
+	fill: currentColor;
+	stroke: currentColor;
+}
+
+/* Contact Form-specific: it's a <button>, not an <a>, so add the reset
+   + the loading/disabled state the JS toggles while the request is in flight. */
+.charity-contact-btn {
+	border: none;
+	cursor: pointer;
+}
+.charity-contact-btn:disabled {
+	opacity: .7;
+	cursor: not-allowed;
+}
+
+/* ── Responsive: every field stacks full width on narrow screens,
+      whatever % it's set to on desktop — !important is required here
+      since each field's width comes from an inline style attribute. ── */
+@media (max-width: 600px) {
+	.charity-contact-field {
+		width: 100% !important;
+	}
+}

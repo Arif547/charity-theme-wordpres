@@ -1,0 +1,68 @@
+/* ==========================================================
+   Charity Icon Badge (pill)
+   Two-layer border trick: the OUTER element is painted with the
+   border color/gradient and its padding IS the border thickness;
+   the INNER element sits on top with its own solid/gradient fill,
+   so a true CSS gradient border becomes possible with no extra
+   markup beyond this one wrapper.
+   ========================================================== */
+
+.charity-badge {
+    display: inline-flex;
+    box-sizing: border-box;
+    padding: 1px;
+    border-radius: 999px;
+    background: #1a1a1a;
+    text-decoration: none;
+    transition: background .3s ease;
+    vertical-align: middle;
+}
+
+/* Border Style = None → no padding/paint, inner fill shows edge-to-edge */
+.charity-badge--border-none {
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+.charity-badge__inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: #ffffff;
+    transition: background .3s ease;
+}
+
+.charity-badge__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 0;
+    color: #1a1a1a;
+    transition: color .3s ease;
+}
+
+.charity-badge__icon svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    stroke: currentColor;
+}
+
+.charity-badge__icon i {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.charity-badge__text {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 24px;
+    color: #1a1a1a;
+    white-space: nowrap;
+    transition: color .3s ease;
+}

@@ -1,0 +1,70 @@
+/* Charity — Customizer controls pane: Elementor-style dimensions control */
+
+.charity-dim {
+	display: flex;
+	align-items: flex-start;
+	gap: 4px;
+}
+
+.charity-dim__field {
+	flex: 1 1 0;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+}
+
+.charity-dim__input {
+	width: 100%;
+	min-width: 0;
+	padding: 3px 2px 3px 6px;
+	font-size: 12px;
+	text-align: center;
+}
+
+/* Hide number spinners so 4 fields fit nicely in a row */
+.charity-dim__input::-webkit-outer-spin-button,
+.charity-dim__input::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+.charity-dim__input[type="number"] {
+	-moz-appearance: textfield;
+}
+
+.charity-dim__side {
+	font-size: 9px;
+	line-height: 1;
+	text-transform: uppercase;
+	letter-spacing: 0.3px;
+	color: #8c8f94;
+	text-align: center;
+	margin-top: 4px;
+}
+
+.charity-dim__link {
+	flex: 0 0 auto;
+	width: 26px;
+	height: 26px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid #8c8f94;
+	border-radius: 3px;
+	background: #fff;
+	color: #50575e;
+	cursor: pointer;
+	padding: 0;
+}
+
+.charity-dim__link .dashicons {
+	font-size: 14px;
+	width: 14px;
+	height: 14px;
+}
+
+.charity-dim.is-linked .charity-dim__link {
+	background: #2271b1;
+	border-color: #2271b1;
+	color: #fff;
+}
